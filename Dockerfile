@@ -1,7 +1,7 @@
 # One image: Spring Boot serves the API and the built React app.
 # Uses no BuildKit-only syntax, so it also builds where buildx is not installed.
 
-FROM node:24-bookworm-slim AS web
+FROM node:26-bookworm-slim AS web
 WORKDIR /web
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci --no-fund --no-audit
