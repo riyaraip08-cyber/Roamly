@@ -39,8 +39,8 @@ export function MapPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-3xl font-bold">Map</h1>
-      <p className="text-slate-600">
+      <h1 className="font-display text-3xl">Map</h1>
+      <p className="text-subtle">
         Pick places in the order you would visit them. Distances are in a straight line, not by
         road.
       </p>
@@ -61,7 +61,7 @@ export function MapPage() {
                 ))}
               </ol>
               {legs.length > 0 && (
-                <ul className="mt-3 space-y-1 border-t border-slate-200 pt-3 text-sm text-slate-600">
+                <ul className="mt-3 space-y-1 border-t border-line pt-3 text-sm text-subtle">
                   {legs.map((leg) => (
                     <li key={leg.to.slug} className="flex justify-between gap-2">
                       <span>
@@ -70,7 +70,7 @@ export function MapPage() {
                       <span className="shrink-0">{km(leg.km)}</span>
                     </li>
                   ))}
-                  <li className="flex justify-between font-semibold text-slate-900">
+                  <li className="flex justify-between font-semibold text-ink">
                     <span>Total</span>
                     <span>{km(total)}</span>
                   </li>
@@ -88,7 +88,7 @@ export function MapPage() {
                   type="button"
                   aria-pressed={chosen.includes(place.slug)}
                   onClick={() => toggle(place.slug)}
-                  className={`w-full cursor-pointer rounded-lg px-3 py-1.5 text-left text-sm ${chosen.includes(place.slug) ? 'bg-teal-700 text-white' : 'hover:bg-slate-100'}`}
+                  className={`w-full cursor-pointer rounded-lg px-3 py-1.5 text-left text-sm ${chosen.includes(place.slug) ? 'bg-primary text-on-primary' : 'hover:bg-muted'}`}
                 >
                   {place.name}
                 </button>

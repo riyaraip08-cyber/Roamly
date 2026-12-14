@@ -9,9 +9,8 @@ import { formatDate, formatMoney } from '../utils/format'
 import { categoryStyle } from '../utils/category'
 import { today, tripDays } from '../utils/tripDays'
 
-const panel = 'rounded-2xl border border-white/10 bg-[#0f2238] p-4'
-const input =
-  'mt-1 block w-full rounded-lg border border-white/15 bg-[#0b1a2e] px-3 py-2 text-sm text-white scheme-dark focus:ring-2 focus:ring-teal-500 focus:outline-none'
+const panel = 'card p-4'
+const input = 'field text-sm'
 
 export function BudgetPage() {
   const { id } = useParams()
@@ -26,11 +25,11 @@ export function BudgetPage() {
   const trip = id ? trips.data.find((candidate) => candidate.id === id) : trips.data[0]
 
   return (
-    <div className="-m-4 min-h-full space-y-4 bg-[#0b1a2e] p-4 text-white sm:-m-6 sm:p-6">
+    <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h1 className="text-2xl font-bold">Trip budget & expenses</h1>
+        <h1 className="font-display text-2xl">Trip budget & expenses</h1>
         {trips.data.length > 0 && (
-          <label className="text-xs text-slate-400">
+          <label className="text-xs text-subtle">
             Trip
             <select
               className={input}
@@ -113,7 +112,7 @@ function TripBudget({ trip }: { trip: Trip }) {
       <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {tiles.map((tile) => (
           <div key={tile.label} className={panel}>
-            <dt className="text-sm text-slate-400">{tile.label}</dt>
+            <dt className="text-sm text-subtle">{tile.label}</dt>
             <dd className="mt-1 text-2xl font-semibold">{tile.value}</dd>
           </div>
         ))}
@@ -123,7 +122,7 @@ function TripBudget({ trip }: { trip: Trip }) {
         <section className={panel}>
           <h2 className="mb-4 font-semibold">Spending categories</h2>
           {data.categories.length === 0 ? (
-            <p className="text-sm text-slate-400">Nothing spent yet. Add your first expense.</p>
+            <p className="text-sm text-subtle">Nothing spent yet. Add your first expense.</p>
           ) : (
             <DonutChart
               centre={used}
@@ -141,7 +140,7 @@ function TripBudget({ trip }: { trip: Trip }) {
 
         <section className={panel}>
           <h2 className="font-semibold">Add expense</h2>
-          <form onSubmit={onSubmit} className="mt-2 grid grid-cols-2 gap-2 text-xs text-slate-400">
+          <form onSubmit={onSubmit} className="mt-2 grid grid-cols-2 gap-2 text-xs text-subtle">
             <label className="col-span-2">
               What was it?
               <input name="label" className={input} required maxLength={80} />
@@ -187,21 +186,21 @@ function TripBudget({ trip }: { trip: Trip }) {
         <h2 className="font-semibold">Recent expenses</h2>
         {remove.isError && <ErrorNotice error={remove.error} />}
         {data.expenses.length === 0 && (
-          <p className="mt-2 text-sm text-slate-400">No expenses recorded.</p>
+          <p className="mt-2 text-sm text-subtle">No expenses recorded.</p>
         )}
-        <ul className="divide-y divide-white/10">
+        <ul className="divide-y divide-line">
           {data.expenses.map((expense) => (
             <li key={expense.id} className="flex items-center gap-3 py-2.5">
               <div className="min-w-0 flex-1">
                 <p className="truncate">{expense.label}</p>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-subtle">
                   {categoryStyle[expense.category].label} · {formatDate(expense.spentOn)}
                 </p>
               </div>
               <span className="font-medium">{money(expense.amount)}</span>
               <button
                 type="button"
-                className="cursor-pointer rounded px-2 py-1 text-xs text-slate-400 hover:bg-white/10 hover:text-white"
+                className="cursor-pointer rounded px-2 py-1 text-xs text-subtle hover:bg-muted hover:text-ink"
                 aria-label={`Remove ${expense.label}`}
                 onClick={() => remove.mutate(expense.id)}
                 disabled={remove.isPending}

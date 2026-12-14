@@ -58,10 +58,10 @@ export function DonutChart({
             )
           })}
         </g>
-        <text x="100" y="100" textAnchor="middle" className="fill-white text-2xl font-semibold">
+        <text x="100" y="100" textAnchor="middle" className="fill-ink text-2xl font-semibold">
           {focused ? `${Math.round(share(focused))}%` : centre}
         </text>
-        <text x="100" y="120" textAnchor="middle" className="fill-slate-400 text-xs">
+        <text x="100" y="120" textAnchor="middle" className="fill-subtle text-xs">
           {focused ? focused.label : caption}
         </text>
       </svg>
@@ -69,16 +69,16 @@ export function DonutChart({
         {slices.map((slice) => (
           <li
             key={slice.key}
-            className={`flex items-center gap-2 rounded-md px-2 py-1 ${active === slice.key ? 'bg-white/10' : ''}`}
+            className={`flex items-center gap-2 rounded-md px-2 py-1 ${active === slice.key ? 'bg-muted' : ''}`}
             onMouseEnter={() => setActive(slice.key)}
             onMouseLeave={() => setActive(null)}
           >
             <svg viewBox="0 0 10 10" className="size-2.5 shrink-0" aria-hidden="true">
               <circle cx="5" cy="5" r="5" fill={slice.colour} />
             </svg>
-            <span className="flex-1 text-slate-300">{slice.label}</span>
-            <span className="text-slate-400">{Math.round(share(slice))}%</span>
-            <span className="w-24 text-right font-medium text-white">{slice.display}</span>
+            <span className="flex-1 text-ink">{slice.label}</span>
+            <span className="text-subtle">{Math.round(share(slice))}%</span>
+            <span className="w-24 text-right font-medium text-ink">{slice.display}</span>
           </li>
         ))}
       </ul>

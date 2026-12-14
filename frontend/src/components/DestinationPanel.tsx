@@ -10,12 +10,12 @@ import { ErrorNotice, Loading } from './Feedback'
 function Description({ destination }: { destination: Destination }) {
   const { summary, source } = destination
   if (!summary || !source) {
-    return <p className="text-sm text-slate-500">No sourced description yet.</p>
+    return <p className="text-sm text-subtle">No sourced description yet.</p>
   }
   return (
     <>
-      <p className="text-sm leading-relaxed text-slate-700">{summary}</p>
-      <p className="mt-2 text-xs text-slate-500">
+      <p className="text-sm leading-relaxed text-ink">{summary}</p>
+      <p className="mt-2 text-xs text-subtle">
         From{' '}
         <a href={source.url} className="underline" target="_blank" rel="noreferrer">
           {source.name}
@@ -39,12 +39,12 @@ export function DestinationPanel({ slug }: { slug: string }) {
   const { destination, bases } = query.data
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+    <article className="overflow-hidden rounded-2xl border border-line bg-surface shadow-xs">
       <Cover slug={destination.slug} className="h-56 w-full" />
       <div className="space-y-4 p-5">
         <div>
-          <h2 className="text-2xl font-bold">{destination.name}</h2>
-          <p className="text-slate-500">{destination.state}</p>
+          <h2 className="font-display text-2xl">{destination.name}</h2>
+          <p className="text-subtle">{destination.state}</p>
         </div>
         <TagList tags={destination.tags} />
         <Description destination={destination} />
@@ -52,14 +52,14 @@ export function DestinationPanel({ slug }: { slug: string }) {
           <section className="space-y-3">
             <h3 className="font-semibold">Where to base yourself</h3>
             {bases.map((base) => (
-              <div key={base.slug} className="rounded-xl bg-slate-50 p-3">
+              <div key={base.slug} className="rounded-xl bg-muted p-3">
                 <h4 className="mb-1 font-medium">{base.name}</h4>
                 <Description destination={base} />
               </div>
             ))}
           </section>
         )}
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-subtle">
           Check opening times, permits, road and weather conditions with official sources before you
           travel.
         </p>

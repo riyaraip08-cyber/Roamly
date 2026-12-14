@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { DestinationCard } from '../components/DestinationCard'
 import { DestinationPanel } from '../components/DestinationPanel'
-import { ErrorNotice, Loading } from '../components/Feedback'
+import { EmptyState, ErrorNotice, Loading } from '../components/Feedback'
 import { useDestinations } from '../hooks/useDestinations'
 
 export function DestinationsPage() {
@@ -26,7 +26,7 @@ export function DestinationsPage() {
   return (
     <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-6">
       <div className={slug ? 'hidden lg:block' : ''}>
-        <h1 className="text-3xl font-bold">Destinations</h1>
+        <h1 className="font-display text-3xl">Destinations</h1>
         <label className="mt-4 block max-w-sm text-sm font-medium">
           Search by place or state
           <input
@@ -43,7 +43,7 @@ export function DestinationsPage() {
               type="button"
               aria-pressed={tag === name}
               onClick={() => setTag(name)}
-              className={`cursor-pointer rounded-full border px-3 py-1 text-sm ${tag === name ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-300 bg-white text-slate-700'}`}
+              className={`cursor-pointer rounded-full border px-3 py-1 text-sm ${tag === name ? 'border-primary bg-primary text-on-primary' : 'border-line-strong bg-surface text-ink'}`}
             >
               {name ?? 'All destinations'}
             </button>
@@ -61,7 +61,7 @@ export function DestinationsPage() {
           ))}
         </div>
         {destinations.data && shown.length === 0 && (
-          <p className="py-8 text-center text-slate-500">No destinations match.</p>
+          <EmptyState title="No destinations match">Try another word or filter.</EmptyState>
         )}
       </div>
       {panelSlug && (

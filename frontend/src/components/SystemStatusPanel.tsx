@@ -16,10 +16,13 @@ export function SystemStatusPanel() {
       <h2 id="status-heading" className="text-lg font-medium">
         Data sources
       </h2>
-      {isPending && <p className="mt-2 text-slate-600">Checking the server…</p>}
+      {isPending && <p className="mt-2 text-subtle">Checking the server…</p>}
       {error && (
-        <div role="alert" className="mt-2 rounded border border-red-300 bg-red-50 p-3 text-red-800">
-          <p>Cannot reach the Roamly server.</p>
+        <div
+          role="alert"
+          className="mt-2 rounded border border-danger/40 bg-danger-soft p-3 text-danger"
+        >
+          <p>Cannot reach the ATLAS server.</p>
           {error instanceof ApiError && error.requestId && (
             <p className="text-sm">Reference: {error.requestId}</p>
           )}
@@ -29,7 +32,7 @@ export function SystemStatusPanel() {
         </div>
       )}
       {data && (
-        <ul className="mt-2 divide-y divide-slate-200">
+        <ul className="mt-2 divide-y divide-line">
           {Object.entries(data.providers)
             .sort(([a], [b]) => a.localeCompare(b))
             .map(([name, mode]) => (

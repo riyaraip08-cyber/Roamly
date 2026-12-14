@@ -11,7 +11,7 @@ import { formatDate, formatMoney } from '../utils/format'
 function Fact({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-xs font-medium tracking-wide text-slate-500 uppercase">{label}</dt>
+      <dt className="text-xs font-medium tracking-wide text-subtle uppercase">{label}</dt>
       <dd className="mt-0.5 font-medium">{value}</dd>
     </div>
   )
@@ -38,7 +38,7 @@ function Summary({ trip, destinationName }: { trip: Trip; destinationName: strin
         <Fact label="Total budget" value={money(trip.budgetTotal)} />
         <Fact label="Per person" value={money(trip.budgetPerPerson)} />
       </dl>
-      {trip.notes && <p className="mt-4 whitespace-pre-line text-slate-700">{trip.notes}</p>}
+      {trip.notes && <p className="mt-4 whitespace-pre-line text-ink">{trip.notes}</p>}
     </div>
   )
 }
@@ -77,10 +77,10 @@ export function TripPage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-4">
-      <Link to="/trips" className="text-sm text-teal-800 underline">
+      <Link to="/trips" className="text-sm text-accent underline">
         ← My trips
       </Link>
-      <h1 className="text-3xl font-bold">{trip.data.title}</h1>
+      <h1 className="font-display text-3xl">{trip.data.title}</h1>
       {mode === 'edit' ? (
         <>
           <TripForm
@@ -98,11 +98,11 @@ export function TripPage() {
       ) : (
         <>
           <Summary trip={trip.data} destinationName={destinationName} />
-          <p className="rounded-lg border border-teal-200 bg-teal-50 p-3 text-sm text-teal-900">
+          <p className="rounded-lg border border-line bg-sage p-3 text-sm text-ink">
             Generate a day-by-day itinerary from this trip, then edit any stop.
           </p>
           {mode === 'delete' ? (
-            <div className="card space-y-3 border-red-200">
+            <div className="card space-y-3 border-danger/40">
               <p>Delete this trip? This cannot be undone.</p>
               {remove.isError && <ErrorNotice error={remove.error} />}
               <div className="flex gap-2">

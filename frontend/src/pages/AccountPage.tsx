@@ -24,14 +24,14 @@ export function AccountPage() {
 
   return (
     <div className="mx-auto max-w-md space-y-6">
-      <h1 className="text-3xl font-bold">Account</h1>
+      <h1 className="font-display text-3xl">Account</h1>
       <div className="card">
         <p className="font-semibold">{account?.displayName}</p>
-        <p className="text-slate-600">{account?.email}</p>
+        <p className="text-subtle">{account?.email}</p>
       </div>
-      <form onSubmit={onSubmit} className="card space-y-3 border-red-200">
-        <h2 className="font-semibold text-red-800">Delete account</h2>
-        <p className="text-sm text-slate-600">
+      <form onSubmit={onSubmit} className="card space-y-3 border-danger/40">
+        <h2 className="font-semibold text-danger">Delete account</h2>
+        <p className="text-sm text-subtle">
           This permanently removes your account and all your trips.
         </p>
         <label className="block text-sm font-medium">

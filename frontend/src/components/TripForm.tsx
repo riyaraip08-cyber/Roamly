@@ -150,7 +150,7 @@ export function TripForm(props: Props) {
                 name="interests"
                 value={interest}
                 defaultChecked={trip?.interests.includes(interest)}
-                className="size-4 accent-teal-700"
+                className="size-4 accent-primary"
               />
               {interest}
             </label>

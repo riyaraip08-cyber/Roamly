@@ -14,15 +14,15 @@ const links = [
 export function AppShell() {
   const { data: account } = useAccount()
   return (
-    <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm md:grid md:min-h-[36rem] md:grid-cols-[13rem_minmax(0,1fr)]">
-      <div className="flex flex-col justify-between gap-4 bg-[#0b1a2e] p-4 text-slate-300">
+    <div className="overflow-hidden rounded-[1.25rem] border border-line bg-surface shadow-sm md:grid md:min-h-[36rem] md:grid-cols-[13rem_minmax(0,1fr)]">
+      <div className="flex flex-col justify-between gap-4 bg-sidebar p-4 text-sidebar-ink">
         <nav aria-label="Dashboard" className="flex flex-wrap gap-1 md:flex-col">
           {links.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
               className={({ isActive }) =>
-                `rounded-lg px-3 py-2 text-sm font-medium ${isActive ? 'bg-teal-700 text-white' : 'hover:bg-white/10'}`
+                `rounded-lg px-3 py-2 text-sm font-medium ${isActive ? 'bg-white/15 text-white' : 'hover:bg-white/10'}`
               }
             >
               {link.label}
@@ -31,14 +31,14 @@ export function AppShell() {
         </nav>
         {account && (
           <p className="hidden items-center gap-2 text-sm md:flex">
-            <span className="flex size-9 items-center justify-center rounded-full bg-teal-700 font-semibold text-white">
+            <span className="flex size-9 items-center justify-center rounded-full bg-highlight font-semibold text-[#14241d]">
               {account.displayName.slice(0, 1).toUpperCase()}
             </span>
             {account.displayName}
           </p>
         )}
       </div>
-      <div className="min-w-0 bg-slate-50 p-4 sm:p-6">
+      <div className="min-w-0 bg-canvas p-4 sm:p-6">
         <Outlet />
       </div>
     </div>

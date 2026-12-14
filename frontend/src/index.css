@@ -1,25 +1,120 @@
 @import 'tailwindcss';
 
+/* ATLAS design tokens. Components use these names, never raw palette colours. */
+:root {
+  color-scheme: light;
+  --canvas: #f7f5ef;
+  --surface: #ffffff;
+  --muted: #efede4;
+  --line: #e2dfd2;
+  --line-strong: #7f9187;
+  --ink: #1b2a23;
+  --subtle: #52625a;
+  --primary: #183d32;
+  --primary-hover: #0f2a22;
+  --on-primary: #ffffff;
+  --accent: #9c5637;
+  --highlight: #c77d5b;
+  --sage: #d9e3d8;
+  --sand: #d6c6a8;
+  --danger: #a32d1f;
+  --on-danger: #ffffff;
+  --danger-soft: #fbedeb;
+  --warning-soft: #fbf1dc;
+  --warning-line: #d6b46a;
+  --sidebar: #183d32;
+  --sidebar-ink: #e4ebe3;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #0d1511;
+  --surface: #15211b;
+  --muted: #1d2c24;
+  --line: #2a3c32;
+  --line-strong: #688374;
+  --ink: #ece8dc;
+  --subtle: #a9b8ae;
+  --primary: #9cc4ae;
+  --primary-hover: #b4d4c2;
+  --on-primary: #0d1511;
+  --accent: #e3a585;
+  --highlight: #c77d5b;
+  --sage: #24392e;
+  --sand: #5c5138;
+  --danger: #f29a8e;
+  --on-danger: #0d1511;
+  --danger-soft: #3a1d19;
+  --warning-soft: #342a10;
+  --warning-line: #7a6428;
+  --sidebar: #09100c;
+  --sidebar-ink: #d8e0d7;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-subtle: var(--subtle);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-highlight: var(--highlight);
+  --color-sage: var(--sage);
+  --color-sand: var(--sand);
+  --color-danger: var(--danger);
+  --color-on-danger: var(--on-danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-line: var(--warning-line);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-ink: var(--sidebar-ink);
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'DM Serif Display', ui-serif, Georgia, serif;
+  --shadow-card: 0 1px 2px rgb(16 36 28 / 0.06), 0 6px 20px -12px rgb(16 36 28 / 0.18);
+  --shadow-raised: 0 16px 36px -16px rgb(16 36 28 / 0.35);
+}
+
 @utility field {
-  @apply mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-xs focus:border-teal-600 focus:ring-2 focus:ring-teal-600/30 focus:outline-none;
+  @apply mt-1 block w-full rounded-lg border border-line-strong bg-surface px-3 py-2 text-ink focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none;
 }
 
 @utility btn {
-  @apply inline-flex cursor-pointer items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60;
+  @apply inline-flex cursor-pointer items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-canvas focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60;
 }
 
 @utility btn-primary {
-  @apply btn bg-teal-700 text-white hover:bg-teal-800;
+  @apply btn bg-primary text-on-primary hover:bg-primary-hover;
 }
 
 @utility btn-secondary {
-  @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50;
+  @apply btn border border-line-strong bg-surface text-ink hover:bg-muted;
 }
 
 @utility btn-danger {
-  @apply btn bg-red-700 text-white hover:bg-red-800;
+  @apply btn bg-danger text-on-danger hover:opacity-90;
 }
 
 @utility card {
-  @apply rounded-2xl border border-slate-200 bg-white p-5 shadow-xs;
+  @apply rounded-2xl border border-line bg-surface p-5 shadow-card;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* The map's own controls and popups follow the theme. */
+:root[data-theme='dark'] .maplibregl-ctrl-group,
+:root[data-theme='dark'] .maplibregl-ctrl-attrib {
+  filter: invert(0.9) hue-rotate(180deg);
 }

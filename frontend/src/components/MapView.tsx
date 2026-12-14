@@ -3,6 +3,7 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import { useEffect, useRef, useState } from 'react'
 import type { Point } from '../utils/geo'
+import { useTheme } from '../utils/theme'
 
 maplibregl.setWorkerUrl(workerUrl)
 
@@ -29,10 +30,12 @@ export default function MapView({
   const container = useRef<HTMLDivElement>(null)
   const [map, setMap] = useState<maplibregl.Map | null>(null)
 
+  const theme = useTheme()
+
   useEffect(() => {
     const created = new maplibregl.Map({
       container: container.current!,
-      style: 'https://tiles.openfreemap.org/styles/liberty',
+      style: `https://tiles.openfreemap.org/styles/${theme === 'dark' ? 'dark' : 'liberty'}`,
       center: [80, 21],
       zoom: 3.6,
     })
@@ -46,12 +49,19 @@ export default function MapView({
         id: 'route',
         type: 'line',
         source: 'route',
-        paint: { 'line-color': '#0f766e', 'line-width': 3, 'line-dasharray': [2, 1.5] },
+        paint: {
+          'line-color': theme === 'dark' ? '#e3a585' : '#183d32',
+          'line-width': 3,
+          'line-dasharray': [2, 1.5],
+        },
       })
       setMap(created)
     })
-    return () => created.remove()
-  }, [])
+    return () => {
+      setMap(null)
+      created.remove()
+    }
+  }, [theme])
 
   useEffect(() => {
     if (!map) return
@@ -64,8 +74,8 @@ export default function MapView({
       pin.textContent = chosen < 0 ? '' : String(chosen + 1)
       pin.className =
         chosen < 0
-          ? 'size-4 cursor-pointer rounded-full border-2 border-white bg-slate-700 shadow'
-          : 'size-7 cursor-pointer rounded-full border-2 border-white bg-teal-700 text-xs font-bold text-white shadow'
+          ? 'size-4 cursor-pointer rounded-full border-2 border-surface bg-primary shadow'
+          : 'size-7 cursor-pointer rounded-full border-2 border-surface bg-accent text-xs font-bold text-surface shadow'
       pin.addEventListener('click', () => onToggle(place.slug))
       return new maplibregl.Marker({ element: pin })
         .setLngLat([place.longitude, place.latitude])

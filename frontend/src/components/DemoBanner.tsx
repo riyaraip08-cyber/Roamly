@@ -8,7 +8,7 @@ export function DemoBanner() {
   }
 
   return (
-    <p className="border-b border-amber-300 bg-amber-50 px-4 py-2 text-center text-sm text-amber-900">
+    <p className="border-b border-warning-line bg-warning-soft px-4 py-2 text-center text-sm text-ink">
       Demo mode: some data is fictional and is not real prices or availability.
     </p>
   )

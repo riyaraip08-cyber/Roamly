@@ -29,7 +29,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
 
   return (
     <div className="mx-auto max-w-md">
-      <h1 className="text-2xl font-bold">{registering ? 'Create your account' : 'Sign in'}</h1>
+      <h1 className="font-display text-2xl">{registering ? 'Create your account' : 'Sign in'}</h1>
       <form onSubmit={onSubmit} className="card mt-4 space-y-4" key={mode}>
         {registering && (
           <label className="block text-sm font-medium">
@@ -59,18 +59,18 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
             autoComplete={registering ? 'new-password' : 'current-password'}
           />
         </label>
-        {registering && <p className="text-xs text-slate-500">At least 10 characters.</p>}
+        {registering && <p className="text-xs text-subtle">At least 10 characters.</p>}
         {submit.isError && <ErrorNotice error={submit.error} />}
         <button type="submit" className="btn-primary w-full" disabled={submit.isPending}>
           {registering ? 'Create account' : 'Sign in'}
         </button>
       </form>
-      <p className="mt-4 text-center text-sm text-slate-600">
-        {registering ? 'Already have an account?' : 'New to Roamly?'}{' '}
+      <p className="mt-4 text-center text-sm text-subtle">
+        {registering ? 'Already have an account?' : 'New to ATLAS?'}{' '}
         <Link
           to={registering ? '/login' : '/register'}
           state={location.state}
-          className="font-medium text-teal-800 underline"
+          className="font-medium text-accent underline"
         >
           {registering ? 'Sign in' : 'Create one'}
         </Link>

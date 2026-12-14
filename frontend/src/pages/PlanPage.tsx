@@ -24,9 +24,9 @@ export function PlanPage() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h1 className="text-2xl font-bold">Itinerary</h1>
+        <h1 className="font-display text-2xl">Itinerary</h1>
         {trips.data.length > 0 && (
-          <label className="text-xs text-slate-500">
+          <label className="text-xs text-subtle">
             Trip
             <select
               className="field text-sm"
@@ -198,7 +198,7 @@ function Plan({ trip }: { trip: Trip }) {
           {amount('stayRate', 'Your stay budget, ₹ per person per night')}
           {amount('foodRate', 'Your food budget, ₹ per person per day')}
           {amount('transportRate', 'Your local transport budget, ₹ per day')}
-          <p className="text-xs text-slate-500 sm:col-span-3">
+          <p className="text-xs text-subtle sm:col-span-3">
             The three amounts are your own estimates and are optional. Interests and travellers come
             from the trip. Places are picked by rules, not AI.
           </p>
@@ -211,16 +211,17 @@ function Plan({ trip }: { trip: Trip }) {
                   : 'Generate itinerary'}
             </button>
             {generated && (
-              <span className="ml-3 text-xs text-slate-500">
-                Stops you added or edited are kept.
-              </span>
+              <span className="ml-3 text-xs text-subtle">Stops you added or edited are kept.</span>
             )}
           </div>
         </form>
       )}
       {failure != null && <ErrorNotice error={failure} />}
       {warnings.map((warning) => (
-        <p key={warning} className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm">
+        <p
+          key={warning}
+          className="rounded-lg border border-warning-line bg-warning-soft p-3 text-sm"
+        >
           {warning}
         </p>
       ))}
@@ -230,7 +231,7 @@ function Plan({ trip }: { trip: Trip }) {
             Known cost: {formatMoney(data.totals.known, 'INR')} for the group,{' '}
             {formatMoney(data.totals.knownPerPerson, 'INR')} per person
           </p>
-          <p className="text-slate-600">
+          <p className="text-subtle">
             {data.totals.budget ? `Your budget is ${formatMoney(data.totals.budget, 'INR')}. ` : ''}
             {data.totals.unknownCosts > 0
               ? `${data.totals.unknownCosts} costs are unknown, so the real total will be higher. Travel to the destination is not included.`
@@ -249,7 +250,7 @@ function Plan({ trip }: { trip: Trip }) {
           />
         ))}
       </ol>
-      {data.days.length > 0 && <p className="text-xs text-slate-500">{data.attribution}</p>}
+      {data.days.length > 0 && <p className="text-xs text-subtle">{data.attribution}</p>}
       <form onSubmit={onAdd} className="card grid gap-3 text-sm sm:grid-cols-4">
         <h2 className="font-semibold sm:col-span-4">Add your own</h2>
         <label>

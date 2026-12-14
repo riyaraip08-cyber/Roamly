@@ -22,7 +22,7 @@ export function NewTripPage() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="mb-4 text-3xl font-bold">New trip</h1>
+      <h1 className="font-display mb-4 text-3xl">New trip</h1>
       {destinations.isPending && <Loading />}
       {destinations.isError && <ErrorNotice error={destinations.error} />}
       {destinations.data && (

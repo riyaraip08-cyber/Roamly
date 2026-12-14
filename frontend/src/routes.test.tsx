@@ -143,7 +143,7 @@ describe('routes', () => {
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'a-long-password' } })
     fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
 
-    expect(await screen.findByText('You have not saved any trips yet.')).toBeInTheDocument()
+    expect(await screen.findByText('No trips yet')).toBeInTheDocument()
     expect(sentToken).toBe('token-1')
   })
 

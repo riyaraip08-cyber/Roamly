@@ -61,13 +61,11 @@ export function DayCard({
     .filter((group) => group.stops.length > 0)
 
   return (
-    <li className="rounded-2xl border border-slate-200 bg-white p-4">
+    <li className="rounded-2xl border border-line bg-surface p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-semibold">
           Day {day.dayNumber}
-          {day.date && (
-            <span className="font-normal text-slate-500"> · {formatDate(day.date)}</span>
-          )}
+          {day.date && <span className="font-normal text-subtle"> · {formatDate(day.date)}</span>}
         </h2>
         <div className="flex gap-2">
           {places.length > 0 && (
@@ -92,7 +90,7 @@ export function DayCard({
           )}
         </div>
       </div>
-      <p className="mt-1 text-sm text-slate-500">
+      <p className="mt-1 text-sm text-subtle">
         Known cost for the group: {formatMoney(day.knownCost, 'INR')}
         {day.unknownCosts > 0 && ` · ${day.unknownCosts} costs unknown`}
       </p>
@@ -101,15 +99,15 @@ export function DayCard({
           <Suspense fallback={<Loading />}>
             <MapView places={places} stops={places} onToggle={noToggle} fit className="h-72" />
           </Suspense>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-subtle">
             Straight lines between stops in order, not the road route.
           </p>
         </div>
       )}
-      {groups.length === 0 && <p className="mt-3 text-sm text-slate-400">Nothing planned.</p>}
+      {groups.length === 0 && <p className="mt-3 text-sm text-subtle">Nothing planned.</p>}
       {groups.map((group) => (
         <section key={group.part} className="mt-4">
-          <h3 className="text-xs font-semibold tracking-wide text-teal-800 uppercase">
+          <h3 className="text-xs font-semibold tracking-wide text-accent uppercase">
             {group.part}
           </h3>
           <ul className="mt-2 space-y-2">
@@ -154,9 +152,9 @@ function StopRow({ stop, tripId, actions }: { stop: Stop; tripId: string; action
   }
 
   return (
-    <li className="rounded-xl bg-slate-50 p-3 text-sm">
+    <li className="rounded-xl bg-muted p-3 text-sm">
       {stop.legKm !== null && (
-        <p className="mb-1.5 text-xs text-slate-500">
+        <p className="mb-1.5 text-xs text-subtle">
           ↓ about {stop.legKm} km, {stop.legMinutes} min
         </p>
       )}
@@ -166,12 +164,12 @@ function StopRow({ stop, tripId, actions }: { stop: Stop; tripId: string; action
         </svg>
         <div className="min-w-0 flex-1">
           <p className="font-medium break-words">
-            <span className="mr-2 text-slate-500">{stop.startTime ?? '--:--'}</span>
+            <span className="mr-2 text-subtle">{stop.startTime ?? '--:--'}</span>
             {stop.title}
           </p>
-          {facts.length > 0 && <p className="text-xs text-slate-500">{facts.join(' · ')}</p>}
+          {facts.length > 0 && <p className="text-xs text-subtle">{facts.join(' · ')}</p>}
           {place && (
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-subtle">
               {place.openingHours ? `Listed hours: ${place.openingHours} · ` : 'Hours unknown · '}
               <a
                 className="underline"
@@ -183,11 +181,11 @@ function StopRow({ stop, tripId, actions }: { stop: Stop; tripId: string; action
               </a>
             </p>
           )}
-          {stop.note && <p className="mt-1 text-xs text-slate-600">{stop.note}</p>}
+          {stop.note && <p className="mt-1 text-xs text-subtle">{stop.note}</p>}
           <div className="mt-1.5 flex gap-3 text-xs">
             <button
               type="button"
-              className="cursor-pointer text-teal-800 underline"
+              className="cursor-pointer text-accent underline"
               aria-label={`Edit ${stop.title}`}
               onClick={() => setMode(mode === 'edit' ? 'view' : 'edit')}
             >
@@ -195,7 +193,7 @@ function StopRow({ stop, tripId, actions }: { stop: Stop; tripId: string; action
             </button>
             <button
               type="button"
-              className="cursor-pointer text-teal-800 underline"
+              className="cursor-pointer text-accent underline"
               aria-label={`Replace ${stop.title}`}
               onClick={() => setMode(mode === 'replace' ? 'view' : 'replace')}
             >
@@ -203,7 +201,7 @@ function StopRow({ stop, tripId, actions }: { stop: Stop; tripId: string; action
             </button>
             <button
               type="button"
-              className="cursor-pointer text-red-700 underline"
+              className="cursor-pointer text-danger underline"
               aria-label={`Remove ${stop.title}`}
               disabled={actions.busy}
               onClick={() => actions.remove(stop.id)}
@@ -274,18 +272,16 @@ function Alternatives({
   if (query.isError) return <ErrorNotice error={query.error} />
   if (query.data.length === 0) return <p className="mt-2 text-xs">No other places found.</p>
   return (
-    <ul className="mt-2 divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white">
+    <ul className="mt-2 divide-y divide-line rounded-lg border border-line bg-surface">
       {query.data.map((spot) => (
         <li key={spot.id}>
           <button
             type="button"
-            className="w-full cursor-pointer px-3 py-1.5 text-left text-xs hover:bg-teal-50"
+            className="w-full cursor-pointer px-3 py-1.5 text-left text-xs hover:bg-sage"
             onClick={() => onChoose(spot.id, spot.name)}
           >
             {spot.name}{' '}
-            <span className="text-slate-500">
-              · {spot.category.toLowerCase().replace('_', ' ')}
-            </span>
+            <span className="text-subtle">· {spot.category.toLowerCase().replace('_', ' ')}</span>
           </button>
         </li>
       ))}

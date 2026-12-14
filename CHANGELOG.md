@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+### 2026-12-14, ATLAS design system (branch `atlas-ui`)
+- The app is shown as ATLAS, "Find your somewhere." Code, database and repository names are unchanged.
+- Theme tokens, light and optional dark theme (remembered in the browser), self-hosted DM Serif Display and Inter.
+- Restyled buttons, cards and fields; loading placeholders and empty states; dark map in dark theme.
 ### 2026-12-14, deployment preparation
 - `render.yaml` and deployment steps for Render with a Neon database. Nothing is deployed yet.
 - The server port can be set with `PORT`.
