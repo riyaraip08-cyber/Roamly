@@ -23,13 +23,41 @@ Last updated 2026-12-14.
 Redis is not part of the approved architecture (ADR 012).
 
 ### Not complete
-- [ ] First git commit: needs the owner's git name and email
-- [ ] GitHub repository, first CI run and branch protection: need the owner
+- [x] First commit pushed to github.com/riyaraip08-cyber/Roamly; CI on `main` passed (backend, frontend, image, secret scan)
+- [ ] `dependency-review` on pull requests fails with "Forbidden": enable the dependency graph in repository settings
+- [ ] Branch protection on `main`: needs the owner
 
 ### Not verified
-- CI has never run.
 - No real Claude API call.
 - Layout at the 360 px target; accessibility; Playwright on macOS 13.
 
+## Showcase features (requested by the owner 2026-12-14)
+
+### Completed and verified
+- [x] Phase 3 core: register, sign in and out, delete account; server sessions, CSRF, sign-in and registration limits; trips visible only to their owner
+- [x] Destination catalogue: 15 destinations and 3 Meghalaya bases, Wikivoyage summaries, Commons photos with credits
+- [x] Hand-written day plans, expense tracker, map with straight-line distances
+- [x] Backend `verify`: 32 tests. Frontend: format, lint, type check, 12 tests, build
+- [x] Browser walkthrough of the packaged app: sign up, trip, plans, expenses, map, delete account; 1280 and 390 px
+
+### Automatic itineraries (owner request 2026-12-14)
+- [x] Rule-based planner over a stored OpenStreetMap snapshot (about 1,400 places); pace, transport, stay type and the traveller's own daily rates
+- [x] Regenerate one day, replace, edit, remove, add; edited stops survive regeneration; map per day
+- [x] Backend `verify`: 44 tests. Frontend: format, lint, type check, 12 tests. Browser walkthrough for Meghalaya, 6 days
+- Limits: not AI; hours and fees are unverified community data and most are missing; only simple opening-hour formats are used; distances are straight line × 1.4; place quality varies and some days have free time; accommodation type is recorded but no stays are suggested; travel to the destination is not costed; no dates means no generation
+- [ ] Refreshing the place snapshot is a manual step
+
+### Not built
+- AI chat, AI-written itineraries, retrieval and agents (need a Claude API key and approval of spend)
+- Road routes, attractions, weather, flights and stays (need provider keys)
+- Editing a plan or expense in place; admin; export and sharing
+- From Phase 3: audit log, general API rate limit, email verification, password reset, profile preferences
+- Dawki has no description or map pin: no Wikivoyage article was found
+
+### Before showing it to clients
+- TLS and hosting; email verification and password reset; privacy notice and terms
+- Map boundaries come from OpenStreetMap and may differ from India's official depiction
+- Remaining limits in SECURITY.md
+
 ## Pending
-Phases 3 to 11 (ROADMAP.md). Phase 3 (accounts and trips) needs approval.
+Rest of phases 4 to 11 (ROADMAP.md).

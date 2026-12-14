@@ -1,7 +1,7 @@
 # Production-like run of the packaged app, on top of compose.yaml:
 #   docker build -t roamly:local .
 #   docker compose -f compose.yaml -f compose.prod.yaml up -d --wait
-# Not a public deployment: there is no TLS or authentication yet, so it listens on localhost only.
+# Not a public deployment: there is no TLS or hardening yet, so it listens on localhost only.
 services:
   app:
     image: roamly:local

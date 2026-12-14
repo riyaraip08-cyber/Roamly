@@ -6,7 +6,7 @@ Read this first when resuming work.
 An agentic AI travel planner. Non-commercial portfolio project now; keep the door open to commercial use.
 
 ## Current state (2026-12-13)
-**Phase 1 approved. Phase 2 (foundation) is built and verified locally.** Still open: first commit, GitHub remote and CI run, which need the owner. See IMPLEMENTATION_STATUS.md. Do not start Phase 3 without approval.
+**Phase 1 approved. Phase 2 (foundation) is built and verified locally.** Pushed to github.com/riyaraip08-cyber/Roamly (public) with CI passing on `main`. Still open: dependency graph and branch protection settings. On 2026-12-14 accounts, trips, destinations, day plans, expenses and a map were added (IMPLEMENTATION_STATUS.md). See IMPLEMENTATION_STATUS.md. Do not start Phase 3 without approval.
 
 ## Owner decisions
 - LLM spend under $10/month if possible; ask before any paid service or exceeding it.

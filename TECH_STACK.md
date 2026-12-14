@@ -1,6 +1,6 @@
 # Tech Stack
 
-Checked 2026-12-13 against Maven Central, npm, Docker Hub and official pages. Phase 2 built and tested the backend, database and frontend together on the development machine. CI has not run yet. springdoc, Bucket4j, MapLibre and Redis are not added (Redis is deferred by ADR 012). The packaged image is about 1 GB.
+Checked 2026-12-13 against Maven Central, npm, Docker Hub and official pages. Phase 2 built and tested the backend, database and frontend together on the development machine. CI passed on `main` on 2026-12-14. Spring Security, Spring Data JPA, Spring Session JDBC (versions managed by Spring Boot) and MapLibre GL 6.22.0 were added with the showcase features. springdoc, Bucket4j and Redis are not added (Redis is deferred by ADR 012). The packaged image is about 1 GB.
 
 ## Backend
 | Component | Version | Note |

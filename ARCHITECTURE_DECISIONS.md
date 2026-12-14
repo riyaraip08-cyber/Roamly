@@ -25,3 +25,7 @@ All approved by the owner on 2026-12-13.
 | 019 | Own conversation tables, not Spring AI ChatMemory | ChatMemory deprecated in 2.1 | More code | Approved |
 | 020 | No LLM access for guests | Protects the budget | Less to try before sign-up | Approved |
 | 021 | Embedding model files pinned to a tag and checksum | The default fetches from a moving branch and failed twice from Java | One setup script | Made in Phase 2 |
+| 022 | Hand-written plans and expenses are plain tables in the trip module | Useful without an AI key; no new module dependencies | To be folded into versioned itineraries in Phase 6 | Made 2026-12-14 |
+| 023 | Destination photos from Wikimedia Commons, served by the app | Free licences; no third-party image requests | Credits must be kept; about 3 MB in the repository | Made 2026-12-14 |
+| 024 | Rule-based planner over a stored OpenStreetMap snapshot | Works with no key or cost; repeatable and testable | Not personalised like a model; data ages; Google or an AI composer can replace parts later | Made 2026-12-14 |
+| 025 | Planning module may depend on identity | Its API needs the signed-in user | One more module dependency | Made 2026-12-14 |

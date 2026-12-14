@@ -1,51 +1,79 @@
-import { SystemStatusPanel } from '../components/SystemStatusPanel'
+import { Link } from 'react-router'
+import { Cover } from '../components/Cover'
+import { DestinationCard } from '../components/DestinationCard'
+import { ErrorNotice, Loading } from '../components/Feedback'
+import { useAccount } from '../hooks/useAccount'
+import { useDestinations } from '../hooks/useDestinations'
 
-const principles = [
+const featured = ['meghalaya', 'alleppey', 'hampi']
+
+const steps = [
+  { title: 'Explore', text: 'Browse destinations, with the source of every description shown.' },
   {
-    title: 'Sourced, not guessed',
-    text: 'Time-sensitive details will show where they came from and when they were checked.',
+    title: 'Save your trip',
+    text: 'Record dates, travellers and budget, then log what you spend.',
   },
   {
-    title: 'Honest about gaps',
-    text: 'When something cannot be verified, the plan will say so.',
-  },
-  {
-    title: 'You stay in control',
-    text: 'Changes made by chat will be shown for you to confirm first.',
+    title: 'Plan the days',
+    text: 'Generate an itinerary by day, then change any stop. It follows rules, not AI.',
   },
 ]
 
 export function LandingPage() {
+  const { data: account } = useAccount()
+  const destinations = useDestinations()
+
   return (
-    <>
-      <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-        Plan a trip by describing it
-      </h1>
-      <p className="mt-4 max-w-2xl text-lg text-slate-600">
-        Roamly is being built to turn a request like the one below into a day-by-day plan with a
-        budget and a map.
-      </p>
-      <figure className="mt-6 rounded-lg border border-slate-200 bg-slate-50 p-4">
-        <figcaption className="text-sm font-medium text-slate-500">Example request</figcaption>
-        <blockquote className="mt-1">
-          “6 days in Meghalaya from Bangalore for 4 people. We love waterfalls and quiet places, and
-          we don’t drive.”
-        </blockquote>
-      </figure>
-      <p className="mt-4 rounded border border-teal-200 bg-teal-50 p-3 text-teal-900">
-        Trip planning is not available yet. This is an early build.
-      </p>
+    <div className="space-y-14">
+      <section className="relative isolate overflow-hidden rounded-3xl px-6 py-20 text-white sm:px-12">
+        <Cover slug="meghalaya" className="absolute inset-0 -z-20 size-full" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-r from-slate-950/85 to-slate-900/30" />
+        <h1 className="max-w-2xl text-3xl font-bold tracking-tight sm:text-5xl">
+          Your next trip in India, organised honestly
+        </h1>
+        <p className="mt-4 max-w-xl text-lg text-teal-50">
+          Explore destinations, generate a day-by-day itinerary and keep track of what you spend.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link to={account ? '/trips/new' : '/register'} className="btn bg-white text-teal-900">
+            {account ? 'Plan a new trip' : 'Start planning'}
+          </Link>
+          <Link to="/destinations" className="btn border border-white/60 text-white">
+            Browse destinations
+          </Link>
+        </div>
+      </section>
 
-      <ul className="mt-10 grid gap-4 sm:grid-cols-3">
-        {principles.map((principle) => (
-          <li key={principle.title} className="rounded-lg border border-slate-200 p-4">
-            <h2 className="font-medium">{principle.title}</h2>
-            <p className="mt-1 text-sm text-slate-600">{principle.text}</p>
-          </li>
-        ))}
-      </ul>
+      <section>
+        <h2 className="text-2xl font-bold">How it works</h2>
+        <ol className="mt-4 grid gap-4 sm:grid-cols-3">
+          {steps.map((step, index) => (
+            <li key={step.title} className="card">
+              <span className="text-sm font-bold text-teal-700">Step {index + 1}</span>
+              <h3 className="mt-1 font-semibold">{step.title}</h3>
+              <p className="mt-1 text-sm text-slate-600">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
 
-      <SystemStatusPanel />
-    </>
+      <section>
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 className="text-2xl font-bold">Places to start</h2>
+          <Link to="/destinations" className="text-sm font-medium text-teal-800 underline">
+            See all
+          </Link>
+        </div>
+        {destinations.isPending && <Loading />}
+        {destinations.isError && <ErrorNotice error={destinations.error} />}
+        <div className="mt-4 grid gap-4 sm:grid-cols-3">
+          {destinations.data
+            ?.filter((destination) => featured.includes(destination.slug))
+            .map((destination) => (
+              <DestinationCard key={destination.slug} destination={destination} />
+            ))}
+        </div>
+      </section>
+    </div>
   )
 }

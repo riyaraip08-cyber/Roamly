@@ -8,7 +8,7 @@ spring:
     password: ${DB_PASSWORD:}
 
 server:
-  # There is no authentication before Phase 3, so only accept local connections.
+  # Development uses plain HTTP, so only accept local connections.
   address: 127.0.0.1
 
 logging:

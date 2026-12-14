@@ -21,6 +21,11 @@ Roles TRAVELER and ADMIN. Ownership checked in the service layer on every access
 | Chat messages | 30 per hour per user |
 | All LLM spend | Monthly cap; new runs stop when reached |
 
+## Implemented so far
+Sessions, CSRF, BCrypt, ownership checks (tested for another user), sign-in and registration limits, content security policy, 30-minute idle and 7-day absolute timeout.
+
+Not yet: the general API and planning limits above, audit log, email verification, password reset. Limits are held in memory, so they reset on restart and count per instance. In `prod` the client address comes from forwarded headers, so put the app behind a proxy that overwrites them before exposing it. Registration reveals whether an email already has an account.
+
 ## Threats
 | Threat | Controls |
 |---|---|

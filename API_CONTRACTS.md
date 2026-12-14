@@ -31,6 +31,13 @@ Session cookie authentication; CSRF token header on state-changing requests; err
 | POST /change-sets/{id}/apply, /reject | User decision |
 | POST /knowledge/ask | Cited answer |
 
+## Implemented
+`/system/status`, `/csrf`, `/auth/register`, `/auth/login`, `/auth/logout`, `GET` and `DELETE /me` (password in body), `/destinations`, `/destinations/{slug}`, `GET, POST /trips`, `GET, PUT, DELETE /trips/{id}` (`version` required on update), `GET /trips/{id}/budget`, `POST /trips/{id}/expenses`, `DELETE /trips/{id}/expenses/{expenseId}`, `GET, POST /trips/{id}/activities`, `DELETE /trips/{id}/activities/{activityId}`.
+
+Itinerary: `GET /trips/{id}/itinerary`, `POST .../itinerary/generate` (pace, transport, stayType, optional stayRate, foodRate, transportRate), `POST .../itinerary/days/{n}/regenerate`, `GET .../itinerary/entries/{id}/alternatives`, `PUT .../itinerary/entries/{id}`.
+
+Differences from the proposal above: `PUT` instead of `PATCH`; the trip list is capped at 50 instead of paginated.
+
 ## Shared shapes
 ```json
 {

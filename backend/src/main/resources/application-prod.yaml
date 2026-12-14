@@ -9,6 +9,10 @@ server:
   address: 0.0.0.0
   shutdown: graceful
   forward-headers-strategy: framework
+  servlet:
+    session:
+      cookie:
+        secure: true
   error:
     include-message: never
     include-stacktrace: never

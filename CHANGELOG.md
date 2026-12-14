@@ -1,6 +1,14 @@
 # Changelog
 
 ## Unreleased
+### 2026-12-14, automatic itineraries
+- Rule-based day-by-day planner with meals, travel estimates, costs, per-day maps and per-day regeneration.
+- Place data from OpenStreetMap (ODbL).
+### 2026-12-14, showcase features
+- Accounts and sessions; private trips; destination catalogue with credited text and photos.
+- Hand-written day plans, expense tracker, interactive map, redesigned UI.
+- Content security policy now allows OpenFreeMap for the map. Anonymous calls to unknown API paths return 401.
+- Dependabot no longer proposes major Java, Node or @types/node upgrades.
 ### 2026-12-14, rename
 - The application is now called Roamly (previously TripMind AI), including Java packages, configuration keys and database names.
 

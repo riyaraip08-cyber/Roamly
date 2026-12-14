@@ -25,3 +25,6 @@ test-results/
 *.iml
 .vscode/*
 !.vscode/extensions.json
+
+# Owner reference material; never published
+screenshot/

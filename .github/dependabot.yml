@@ -12,10 +12,19 @@ updates:
       # typescript-eslint and openapi-typescript do not support these yet.
       - dependency-name: typescript
         update-types: ['version-update:semver-major']
+      # Must match the Node version in use.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: docker
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # Java 21 and Node 24 are chosen versions (TECH_STACK.md). Upgrade them deliberately.
+      - dependency-name: eclipse-temurin
+        update-types: ['version-update:semver-major']
+      - dependency-name: node
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:

@@ -1,6 +1,15 @@
 # Roamly
 
-An agentic AI travel planner (non-commercial portfolio project). **Early stage:** the foundation runs; trip planning is not built yet. See [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md).
+An agentic AI travel planner (non-commercial portfolio project). **Early stage:** AI planning is not built yet. See [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md).
+
+## What works
+- Browse 15 Indian destinations with photos, search and filters. Descriptions and photos are credited.
+- Accounts, and private trips with dates, travellers, budget and interests.
+- Automatic day-by-day itineraries (rules, not AI) with meals, travel estimates and costs; edit, replace or remove stops, and regenerate a single day.
+- Budget and expense tracker with totals by category.
+- Interactive map with straight-line distances between chosen places.
+
+None of this needs an API key. The map loads tiles from OpenFreeMap, so it needs a network connection.
 
 ## Requirements
 - Java 21
@@ -54,7 +63,7 @@ docker build -t roamly:local .
 docker compose -f compose.yaml -f compose.prod.yaml up -d --wait   # http://127.0.0.1:8082
 docker compose -f compose.yaml -f compose.prod.yaml stop
 ```
-It has no TLS or authentication yet, so it listens on your machine only. Do not expose it.
+It has no TLS and is not hardened, so it listens on your machine only. Do not expose it (see [SECURITY.md](SECURITY.md)).
 
 ## Checks
 ```sh

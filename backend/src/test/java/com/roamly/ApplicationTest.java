@@ -14,6 +14,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 
 @SpringBootTest(properties = {"roamly.providers.flights=demo", "roamly.providers.places=off"})
@@ -70,6 +71,14 @@ class ApplicationTest {
     }
 
     @Test
+    void anonymousCallsToOtherApiRoutesAreRefused() throws Exception {
+        mvc.perform(get("/api/v1/nothing"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON));
+    }
+
+    @Test
+    @WithMockUser
     void unknownApiRouteReturnsAProblemNotThePage() throws Exception {
         mvc.perform(get("/api/v1/nothing"))
                 .andExpect(status().isNotFound())
