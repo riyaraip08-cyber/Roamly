@@ -1,6 +1,6 @@
 # ATLAS UI: audit and plan (Phase 0)
 
-Written 2026-12-14 against commit `991f844`. Nothing here is built yet. Data work is planned separately in `DISCOVERY_PLAN.md`.
+Written 2026-12-14 against commit `991f844`; "What exists" describes that commit. Phases 1 and 2 are built on the `atlas-ui` branch. Data work is planned separately in `DISCOVERY_PLAN.md`.
 
 ## What exists
 React 19, TypeScript, Vite, Tailwind 4, react-router, TanStack Query, zod, MapLibre. 16 routes, 12 frontend tests, 15 credited destination photos (2.8 MB). Styles are five Tailwind utilities (`field`, `btn*`, `card`) with colours written directly into components. Two navigation shells: a top bar (`Layout`) and a signed-in sidebar (`AppShell`). Light theme only.

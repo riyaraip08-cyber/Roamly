@@ -1,5 +1,4 @@
 import type { RouteObject } from 'react-router'
-import { AppShell } from './components/AppShell'
 import { Layout } from './components/Layout'
 import { RequireAccount } from './components/RequireAccount'
 import { AccountPage } from './pages/AccountPage'
@@ -31,19 +30,14 @@ export const routes: RouteObject[] = [
       {
         element: <RequireAccount />,
         children: [
-          {
-            element: <AppShell />,
-            children: [
-              { path: '/trips', element: <TripsPage /> },
-              { path: '/trips/new', element: <NewTripPage /> },
-              { path: '/trips/:id', element: <TripPage /> },
-              { path: '/plan', element: <PlanPage /> },
-              { path: '/plan/:id', element: <PlanPage /> },
-              { path: '/budget', element: <BudgetPage /> },
-              { path: '/budget/:id', element: <BudgetPage /> },
-              { path: '/account', element: <AccountPage /> },
-            ],
-          },
+          { path: '/trips', element: <TripsPage /> },
+          { path: '/trips/new', element: <NewTripPage /> },
+          { path: '/trips/:id', element: <TripPage /> },
+          { path: '/plan', element: <PlanPage /> },
+          { path: '/plan/:id', element: <PlanPage /> },
+          { path: '/budget', element: <BudgetPage /> },
+          { path: '/budget/:id', element: <BudgetPage /> },
+          { path: '/account', element: <AccountPage /> },
         ],
       },
       { path: '*', element: <NotFoundPage /> },

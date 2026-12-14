@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
 import { setupServer } from 'msw/node'
 import { createMemoryRouter } from 'react-router'
@@ -339,5 +339,74 @@ describe('routes', () => {
     expect(screen.getByText(/the real total will be higher/i)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Regenerate day 1' })).toBeInTheDocument()
     expect(sent).toMatchObject({ pace: 'BALANCED', foodRate: null })
+  })
+
+  const links = (name: string) =>
+    within(screen.getByRole('navigation', { name }))
+      .getAllByRole('link')
+      .map((link) => [link.textContent, link.getAttribute('href')])
+
+  it('offers the working screens in the sidebar and the phone bar', () => {
+    renderAt('/', guest, statusWith('OFF'), catalogue)
+
+    expect(links('Main')).toEqual([
+      ['Explore', '/'],
+      ['Destinations', '/destinations'],
+      ['Map', '/map'],
+      ['Itinerary', '/plan'],
+      ['My Trips', '/trips'],
+      ['Budget Planner', '/budget'],
+      ['Account', '/account'],
+    ])
+    expect(links('Bottom')).toEqual([
+      ['Home', '/'],
+      ['Discover', '/destinations'],
+      ['Plan', '/plan'],
+      ['Trips', '/trips'],
+      ['Profile', '/account'],
+    ])
+  })
+
+  it('marks only the current page in both menus', async () => {
+    renderAt('/destinations', guest, statusWith('OFF'), catalogue)
+
+    for (const [menu, name] of [
+      ['Main', 'Destinations'],
+      ['Bottom', 'Discover'],
+    ] as const) {
+      const current = within(screen.getByRole('navigation', { name: menu }))
+        .getAllByRole('link')
+        .filter((link) => link.getAttribute('aria-current') === 'page')
+      expect(current).toEqual([screen.getByRole('link', { name })])
+    }
+  })
+
+  it('lets keyboard users skip past the menu', () => {
+    renderAt('/missing', guest, statusWith('OFF'))
+
+    const skip = screen.getByRole('link', { name: 'Skip to content' })
+    expect(document.querySelector('a, button, input')).toBe(skip)
+    fireEvent.click(skip)
+    expect(screen.getByRole('main')).toHaveFocus()
+  })
+
+  it('lets a signed-in phone user reach the budget and sign out from the profile', async () => {
+    document.cookie = 'XSRF-TOKEN=token-1'
+    renderAt(
+      '/account',
+      signedIn,
+      statusWith('OFF'),
+      catalogue,
+      http.post(api('/auth/logout'), () => new HttpResponse(null, { status: 204 })),
+    )
+
+    expect(await screen.findByRole('link', { name: 'Budget planner' })).toHaveAttribute(
+      'href',
+      '/budget',
+    )
+    const main = screen.getByRole('main')
+    fireEvent.click(within(main).getByRole('button', { name: 'Sign out' }))
+
+    expect(await screen.findByRole('link', { name: 'Sign in' })).toBeInTheDocument()
   })
 })

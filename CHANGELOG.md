@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+### 2026-12-14, ATLAS navigation (branch `atlas-ui`)
+- One shell for every page: sidebar on wide screens, top and bottom bars on phones, skip link. The separate signed-in sidebar is gone; addresses are unchanged.
+- Phones reach the map from the top bar, and the budget planner and sign out from the profile page.
 ### 2026-12-14, ATLAS design system (branch `atlas-ui`)
 - The app is shown as ATLAS, "Find your somewhere." Code, database and repository names are unchanged.
 - Theme tokens, light and optional dark theme (remembered in the browser), self-hosted DM Serif Display and Inter.

@@ -1,6 +1,6 @@
 import { setTheme, useTheme } from '../utils/theme'
 
-export function ThemeToggle() {
+export function ThemeToggle({ className = 'btn' }: { className?: string }) {
   const dark = useTheme() === 'dark'
   return (
     <button
@@ -9,7 +9,7 @@ export function ThemeToggle() {
       aria-label="Dark theme"
       title={dark ? 'Switch to light theme' : 'Switch to dark theme'}
       onClick={() => setTheme(dark ? 'light' : 'dark')}
-      className="btn border border-line px-2.5 text-ink hover:bg-muted"
+      className={`${className} px-2.5`}
     >
       <svg
         viewBox="0 0 24 24"

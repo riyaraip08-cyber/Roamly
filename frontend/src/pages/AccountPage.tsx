@@ -1,14 +1,16 @@
 import { useMutation } from '@tanstack/react-query'
 import type { FormEvent } from 'react'
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { ErrorNotice } from '../components/Feedback'
 import { useAccount, useSetAccount } from '../hooks/useAccount'
+import { useSignOut } from '../hooks/useSignOut'
 import { send } from '../services/apiClient'
 
 export function AccountPage() {
   const { data: account } = useAccount()
   const setAccount = useSetAccount()
   const navigate = useNavigate()
+  const signOut = useSignOut()
   const remove = useMutation({
     mutationFn: (password: string) => send('DELETE', '/api/v1/me', { password }),
     onSuccess: async () => {
@@ -29,6 +31,21 @@ export function AccountPage() {
         <p className="font-semibold">{account?.displayName}</p>
         <p className="text-subtle">{account?.email}</p>
       </div>
+      {/* The phone bar has no room for these; wide screens show them in the sidebar. */}
+      <div className="flex flex-wrap gap-2 md:hidden">
+        <Link to="/budget" className="btn-secondary">
+          Budget planner
+        </Link>
+        <button
+          type="button"
+          className="btn-secondary"
+          onClick={() => signOut.mutate()}
+          disabled={signOut.isPending}
+        >
+          Sign out
+        </button>
+      </div>
+      {signOut.isError && <ErrorNotice error={signOut.error} />}
       <form onSubmit={onSubmit} className="card space-y-3 border-danger/40">
         <h2 className="font-semibold text-danger">Delete account</h2>
         <p className="text-sm text-subtle">
