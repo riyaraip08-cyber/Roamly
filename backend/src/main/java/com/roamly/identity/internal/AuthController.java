@@ -84,9 +84,11 @@ class AuthController {
     @ResponseStatus(HttpStatus.CREATED)
     Profile register(@Valid @RequestBody Registration body, HttpServletRequest request, HttpServletResponse response) {
         requireUsablePassword(body.password());
+        // The address can be forged behind some proxies, so a second limit does not depend on it.
         if (!limiter.tryAcquire(
-                "register|" + request.getRemoteAddr(), properties.registrationsPerHour(), Duration.ofHours(1))) {
-            throw Problems.of(HttpStatus.TOO_MANY_REQUESTS, "Too many new accounts from here. Try again later.");
+                        "register|" + request.getRemoteAddr(), properties.registrationsPerHour(), Duration.ofHours(1))
+                || !limiter.tryAcquire("register-all", properties.registrationsPerHourOverall(), Duration.ofHours(1))) {
+            throw Problems.of(HttpStatus.TOO_MANY_REQUESTS, "Too many new accounts right now. Try again later.");
         }
         String email = normalise(body.email());
         if (users.existsByEmail(email)) {
@@ -107,7 +109,9 @@ class AuthController {
     Profile login(@Valid @RequestBody Credentials body, HttpServletRequest request, HttpServletResponse response) {
         String email = normalise(body.email());
         String key = "login|" + request.getRemoteAddr() + "|" + email;
-        if (!limiter.tryAcquire(key, properties.signInAttempts(), SIGN_IN_WINDOW)) {
+        String accountKey = "login-account|" + email;
+        if (!limiter.tryAcquire(key, properties.signInAttempts(), SIGN_IN_WINDOW)
+                || !limiter.tryAcquire(accountKey, properties.signInAttemptsPerAccount(), SIGN_IN_WINDOW)) {
             throw Problems.of(HttpStatus.TOO_MANY_REQUESTS, "Too many sign-in attempts. Try again in 15 minutes.");
         }
         try {
@@ -118,6 +122,7 @@ class AuthController {
             throw Problems.of(HttpStatus.UNAUTHORIZED, "Email or password is incorrect.");
         }
         limiter.reset(key);
+        limiter.reset(accountKey);
         return users.findByEmail(email).map(Profile::of).orElseThrow();
     }
 

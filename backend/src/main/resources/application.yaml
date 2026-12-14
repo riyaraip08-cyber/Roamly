@@ -22,7 +22,8 @@ spring:
       embedding: none
 
 server:
-  port: ${SERVER_PORT:8081}
+  # Hosting platforms pass the port as PORT.
+  port: ${SERVER_PORT:${PORT:8081}}
   servlet:
     session:
       cookie:

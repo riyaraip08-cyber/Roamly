@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+### 2026-12-14, deployment preparation
+- `render.yaml` and deployment steps for Render with a Neon database. Nothing is deployed yet.
+- The server port can be set with `PORT`.
+- Sign-in and sign-up limits that do not depend on the client address.
 ### 2026-12-14, automatic itineraries
 - Rule-based day-by-day planner with meals, travel estimates, costs, per-day maps and per-day regeneration.
 - Place data from OpenStreetMap (ODbL).

@@ -8,4 +8,6 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
 record SecurityProperties(
         @DefaultValue("5") int signInAttempts,
         @DefaultValue("5") int registrationsPerHour,
+        @DefaultValue("20") int signInAttemptsPerAccount,
+        @DefaultValue("100") int registrationsPerHourOverall,
         @DefaultValue("7d") Duration absoluteSessionTimeout) {}

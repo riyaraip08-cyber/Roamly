@@ -1,0 +1,19 @@
+# Render Blueprint: one free web service built from the Dockerfile. The database is hosted on Neon.
+# Secrets are not stored here. Render asks for the three values when the service is created.
+services:
+  - type: web
+    name: roamly
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    # Liveness does not query the database, so health checks do not keep it awake.
+    healthCheckPath: /actuator/health/liveness
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false

@@ -24,7 +24,7 @@ Roles TRAVELER and ADMIN. Ownership checked in the service layer on every access
 ## Implemented so far
 Sessions, CSRF, BCrypt, ownership checks (tested for another user), sign-in and registration limits, content security policy, 30-minute idle and 7-day absolute timeout.
 
-Not yet: the general API and planning limits above, audit log, email verification, password reset. Limits are held in memory, so they reset on restart and count per instance. In `prod` the client address comes from forwarded headers, so put the app behind a proxy that overwrites them before exposing it. Registration reveals whether an email already has an account.
+Not yet: the general API and planning limits above, audit log, email verification, password reset. Limits are held in memory, so they reset on restart and count per instance. In `prod` the client address comes from forwarded headers, which a client may be able to forge unless the proxy overwrites them. Two limits therefore ignore the address: 20 sign-in attempts per account in 15 minutes and 100 new accounts per hour overall. The cost is that someone can lock an account out of sign-in for 15 minutes, or use up the hourly sign-up allowance. Registration reveals whether an email already has an account.
 
 ## Threats
 | Threat | Controls |

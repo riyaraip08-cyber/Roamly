@@ -65,6 +65,21 @@ docker compose -f compose.yaml -f compose.prod.yaml stop
 ```
 It has no TLS and is not hardened, so it listens on your machine only. Do not expose it (see [SECURITY.md](SECURITY.md)).
 
+## Deploy (free tiers: Render and Neon)
+Meant for showing the app, not for real users: no email verification, password reset or privacy notice yet. Free services sleep when idle, so the first visit after a pause is slow. Check each provider's current limits. These steps have not been tried on Render yet, and startup on its free 0.1 CPU may take many minutes: in a local test limited to 0.1 CPU the app had not started after about 9 minutes of running time.
+
+1. At [neon.com](https://neon.com) create a free project with PostgreSQL 18 in the Singapore region. Copy the direct (not pooled) connection details.
+2. At [render.com](https://render.com) choose New, then Blueprint, and connect this repository. Render reads `render.yaml`.
+3. Enter the three values Render asks for, in its dashboard only:
+
+| Name | Value |
+|---|---|
+| `DB_URL` | `jdbc:postgresql://<neon-host>/<database>?sslmode=require` (no user or password in it) |
+| `DB_USERNAME` | Neon role name |
+| `DB_PASSWORD` | Neon password |
+
+Flyway creates the tables on first start. Later pushes to `main` deploy after CI passes.
+
 ## Checks
 ```sh
 source scripts/env.sh

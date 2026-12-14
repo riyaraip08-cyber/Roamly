@@ -22,6 +22,7 @@ import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+import org.springframework.test.web.servlet.request.RequestPostProcessor;
 
 @SpringBootTest(properties = "roamly.security.registrations-per-hour=100")
 @AutoConfigureMockMvc
@@ -80,6 +81,27 @@ class AccountsAndTripsTest {
             mvc.perform(json(post("/api/v1/auth/login"), wrong)).andExpect(status().isUnauthorized());
         }
         mvc.perform(json(post("/api/v1/auth/login"), wrong)).andExpect(status().isTooManyRequests());
+    }
+
+    @Test
+    void changingTheClientAddressDoesNotBypassTheAccountLimit() throws Exception {
+        String email = newEmail();
+        register(email);
+        String wrong = "{\"email\":\"%s\",\"password\":\"not-the-password\"}".formatted(email);
+
+        for (int attempt = 0; attempt < 20; attempt++) {
+            mvc.perform(json(post("/api/v1/auth/login"), wrong).with(from("203.0.113." + attempt)))
+                    .andExpect(status().isUnauthorized());
+        }
+        mvc.perform(json(post("/api/v1/auth/login"), wrong).with(from("198.51.100.1")))
+                .andExpect(status().isTooManyRequests());
+    }
+
+    private static RequestPostProcessor from(String address) {
+        return request -> {
+            request.setRemoteAddr(address);
+            return request;
+        };
     }
 
     @Test

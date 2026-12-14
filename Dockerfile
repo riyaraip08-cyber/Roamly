@@ -31,5 +31,5 @@ ENV SPRING_PROFILES_ACTIVE=prod
 ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=60"
 EXPOSE 8081
 HEALTHCHECK --interval=15s --timeout=3s --start-period=40s --retries=5 \
-    CMD curl --fail --silent http://127.0.0.1:8081/actuator/health/readiness || exit 1
+    CMD curl --fail --silent "http://127.0.0.1:${SERVER_PORT:-${PORT:-8081}}/actuator/health/readiness" || exit 1
 ENTRYPOINT ["java", "org.springframework.boot.loader.launch.JarLauncher"]
