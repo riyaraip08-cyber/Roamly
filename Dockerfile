@@ -8,7 +8,7 @@ RUN npm ci --no-fund --no-audit
 COPY frontend/ ./
 RUN npm run build
 
-FROM eclipse-temurin:21-jdk AS api
+FROM eclipse-temurin:25-jdk AS api
 WORKDIR /app
 COPY backend/mvnw backend/pom.xml ./
 COPY backend/.mvn .mvn
@@ -19,7 +19,7 @@ COPY --from=web /web/dist src/main/resources/static
 RUN ./mvnw -B -q -DskipTests package \
     && java -Djarmode=tools -jar target/*.jar extract --layers --launcher --destination extracted
 
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:25-jre
 RUN useradd --system --no-create-home app
 WORKDIR /app
 COPY --from=api /app/extracted/dependencies/ ./
