@@ -1,0 +1,19 @@
+# Production. No defaults for credentials: a missing value stops the application.
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+server:
+  address: 0.0.0.0
+  shutdown: graceful
+  forward-headers-strategy: framework
+  error:
+    include-message: never
+    include-stacktrace: never
+
+logging:
+  structured:
+    format:
+      console: ecs

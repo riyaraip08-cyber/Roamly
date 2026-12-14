@@ -1,1 +1,80 @@
 # Roamly
+
+An agentic AI travel planner (non-commercial portfolio project). **Early stage:** the foundation runs; trip planning is not built yet. See [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md).
+
+## Requirements
+- Java 21
+- Node 24.15 or later
+- A Docker engine with Compose (Docker Desktop, Colima or similar)
+
+## Structure
+```
+backend/            Spring Boot (Maven wrapper)
+  src/main/java/com/roamly/
+    identity trip places travel safety budget knowledge ai planning providers admin   modules
+    system/         status API
+    shared/web/     errors, request IDs, serving the built UI
+  src/main/resources/   application*.yaml, db/migration/
+  src/test/         tests; compat/ checks third-party behaviour
+frontend/src/
+  pages/ components/ hooks/ services/ types/ test/
+scripts/            env.sh (shell setup), fetch-model.sh (embedding model)
+compose.yaml        database
+compose.prod.yaml   packaged app on top of it
+Dockerfile          one image: API plus built UI
+.github/            CI and Dependabot
+*.md                design and project documents
+```
+
+## First run
+```sh
+source scripts/env.sh          # optional: selects a user-level Java 21 and Colima if present
+cp -n .env.example .env        # keeps an existing .env; then set DB_PASSWORD if it is empty
+docker compose up -d --wait    # PostgreSQL with pgvector on 127.0.0.1:5433
+./scripts/fetch-model.sh       # embedding model, about 90 MB; needed by tests
+```
+
+## Develop
+Backend, terminal 1 (http://127.0.0.1:8081, profile `dev`):
+```sh
+source scripts/env.sh
+cd backend && ./mvnw spring-boot:run
+```
+Frontend, terminal 2 (http://localhost:5174, `/api` is forwarded to the backend):
+```sh
+cd frontend && npm ci && npm run dev
+```
+
+Health: `curl http://127.0.0.1:8081/actuator/health` (also `/liveness` and `/readiness`).
+
+## Run the packaged app (profile `prod`)
+```sh
+source scripts/env.sh
+docker build -t roamly:local .
+docker compose -f compose.yaml -f compose.prod.yaml up -d --wait   # http://127.0.0.1:8082
+docker compose -f compose.yaml -f compose.prod.yaml stop
+```
+It has no TLS or authentication yet, so it listens on your machine only. Do not expose it.
+
+## Checks
+```sh
+source scripts/env.sh
+(cd backend && ./mvnw verify -Dexcluded.groups=)   # tests, format check, coverage; needs Docker
+(cd frontend && npm run format:check && npm run lint && npm test && npm run build)
+```
+Fix formatting with `./mvnw spotless:apply` or `npm run format`.
+
+## Stop
+`docker compose stop` keeps the data. `docker compose down -v` **deletes the database**.
+
+## Errors and logs
+API errors are RFC 9457 problem documents carrying a `requestId`, which also appears in the `X-Request-Id` header and in the logs. Logs are plain text in `dev` and structured JSON in `prod`.
+
+## Secrets
+Keys go in `.env`, which git and Docker builds ignore. Never commit them or put them in frontend code.
+
+## Branching
+`main` stays releasable. Work on short-lived `feat/`, `fix/` or `docs/` branches, open a pull request, wait for CI, squash merge. Tag each finished phase.
+
+## Documentation
+[Requirements](REQUIREMENTS.md) · [Architecture](ARCHITECTURE.md) · [Agents](AGENT_DESIGN.md) · [RAG](RAG_DESIGN.md) · [APIs used](API_INTEGRATION.md) · [API contracts](API_CONTRACTS.md) · [Database](DATABASE_DESIGN.md) · [Frontend](FRONTEND_DESIGN.md) · [Stack](TECH_STACK.md) · [Roadmap](ROADMAP.md) · [Decisions](ARCHITECTURE_DECISIONS.md) · [Testing](TESTING_STRATEGY.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)

@@ -1,0 +1,24 @@
+# Production-like run of the packaged app, on top of compose.yaml:
+#   docker build -t roamly:local .
+#   docker compose -f compose.yaml -f compose.prod.yaml up -d --wait
+# Not a public deployment: there is no TLS or authentication yet, so it listens on localhost only.
+services:
+  app:
+    image: roamly:local
+    depends_on:
+      db:
+        condition: service_healthy
+    # Only what the app needs; the whole .env file is deliberately not passed in.
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: jdbc:postgresql://db:5432/roamly
+      DB_USERNAME: ${DB_USERNAME:-roamly}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      PLACES_MODE: ${PLACES_MODE:-off}
+      ROUTING_MODE: ${ROUTING_MODE:-off}
+      SEARCH_MODE: ${SEARCH_MODE:-off}
+      FLIGHTS_MODE: ${FLIGHTS_MODE:-off}
+      HOTELS_MODE: ${HOTELS_MODE:-off}
+    ports:
+      - "127.0.0.1:8082:8081"
+    mem_limit: 768m

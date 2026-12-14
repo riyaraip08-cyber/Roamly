@@ -1,0 +1,27 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Downloaded models (scripts/fetch-model.sh)
+models/
+
+# Build output
+backend/target/
+# Spring Modulith's annotation processor writes here, relative to where Maven is run
+build/
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+playwright-report/
+test-results/
+*.log
+
+# Editors and OS
+.DS_Store
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json

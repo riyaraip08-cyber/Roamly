@@ -1,0 +1,10 @@
+# Send only what the image needs. Secrets must never enter the build context.
+*
+!backend
+!frontend
+backend/target
+frontend/node_modules
+frontend/dist
+frontend/coverage
+**/.env
+**/.env.*

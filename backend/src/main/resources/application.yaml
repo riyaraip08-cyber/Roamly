@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: roamly
+  profiles:
+    default: dev
+  threads:
+    virtual:
+      enabled: true
+  ai:
+    model:
+      # AI models stay off until the features that use them are built.
+      chat: none
+      embedding: none
+
+server:
+  port: ${SERVER_PORT:8081}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,db
+
+roamly:
+  providers:
+    places: ${PLACES_MODE:off}
+    routing: ${ROUTING_MODE:off}
+    search: ${SEARCH_MODE:off}
+    flights: ${FLIGHTS_MODE:off}
+    hotels: ${HOTELS_MODE:off}

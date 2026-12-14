@@ -1,0 +1,16 @@
+# Local development. This is the default profile.
+spring:
+  config:
+    import: "optional:file:../.env[.properties]"
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/roamly}
+    username: ${DB_USERNAME:roamly}
+    password: ${DB_PASSWORD:}
+
+server:
+  # There is no authentication before Phase 3, so only accept local connections.
+  address: 127.0.0.1
+
+logging:
+  pattern:
+    level: "%5p [%X{requestId:-}]"
