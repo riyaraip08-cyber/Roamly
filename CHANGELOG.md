@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+### 2026-12-14, discovery coverage (branch `atlas-ui`)
+- "Explore all of ..." for Goa, Meghalaya, Coorg and Wayanad: places are fetched by boundary, one sub-region at a time, stored, and listed with region and type filters and a link to each OpenStreetMap record. A retry continues with the missing regions, and places no sub-region covers appear under "Elsewhere".
+- Migration V9. The fetcher uses public Overpass servers; `DISCOVERY_USER_AGENT` can set how it identifies itself.
 ### 2026-12-14, ATLAS navigation (branch `atlas-ui`)
 - One shell for every page: sidebar on wide screens, top and bottom bars on phones, skip link. The separate signed-in sidebar is gone; addresses are unchanged.
 - Phones reach the map from the top bar, and the budget planner and sign out from the profile page.

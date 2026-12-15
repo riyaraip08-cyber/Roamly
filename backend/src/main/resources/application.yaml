@@ -45,6 +45,17 @@ management:
           include: readinessState,db
 
 roamly:
+  discovery:
+    # Free public servers run by volunteers. The fetcher asks one at a time and pauses between requests.
+    overpass-urls:
+      - https://overpass-api.de/api/interpreter
+      - https://overpass.private.coffee/api/interpreter
+    user-agent: ${DISCOVERY_USER_AGENT:Roamly/0.1 (portfolio project)}
+    rounds: 4
+    retry-delay: 30s
+    pause: 2s
+    refresh-after: 30d
+    retry-failed-after: 5m
   providers:
     places: ${PLACES_MODE:off}
     routing: ${ROUTING_MODE:off}

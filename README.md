@@ -8,6 +8,7 @@ An agentic AI travel planner (non-commercial portfolio project). **Early stage:*
 - Automatic day-by-day itineraries (rules, not AI) with meals, travel estimates and costs; edit, replace or remove stops, and regenerate a single day.
 - Budget and expense tracker with totals by category.
 - Interactive map with straight-line distances between chosen places.
+- Explore a whole area (Goa, Meghalaya, Coorg, Wayanad): beaches, waterfalls, sights and places to eat from OpenStreetMap, grouped by region. The first fetch runs in the background on free public servers and can take several minutes or fail; the result is stored and refreshed after 30 days. Trip planning does not use these places yet.
 
 None of this needs an API key. The map loads tiles from OpenFreeMap, so it needs a network connection.
 

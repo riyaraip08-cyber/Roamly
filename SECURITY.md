@@ -22,7 +22,7 @@ Roles TRAVELER and ADMIN. Ownership checked in the service layer on every access
 | All LLM spend | Monthly cap; new runs stop when reached |
 
 ## Implemented so far
-Sessions, CSRF, BCrypt, ownership checks (tested for another user), sign-in and registration limits, content security policy, 30-minute idle and 7-day absolute timeout.
+Sessions, CSRF, BCrypt, ownership checks (tested for another user), sign-in and registration limits, content security policy, 30-minute idle and 7-day absolute timeout. Exploring an area needs no account: it accepts only destinations with a stored boundary, one background worker makes one request at a time, and a failed area waits five minutes before a retry. Map data is written by the public: it is shown as text, and website values are kept only if they are plain http or https addresses.
 
 Not yet: the general API and planning limits above, audit log, email verification, password reset. Limits are held in memory, so they reset on restart and count per instance. In `prod` the client address comes from forwarded headers, which a client may be able to forge unless the proxy overwrites them. Two limits therefore ignore the address: 20 sign-in attempts per account in 15 minutes and 100 new accounts per hour overall. The cost is that someone can lock an account out of sign-in for 15 minutes, or use up the hourly sign-up allowance. Registration reveals whether an email already has an account.
 

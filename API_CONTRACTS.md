@@ -32,7 +32,7 @@ Session cookie authentication; CSRF token header on state-changing requests; err
 | POST /knowledge/ask | Cited answer |
 
 ## Implemented
-`/system/status`, `/csrf`, `/auth/register`, `/auth/login`, `/auth/logout`, `GET` and `DELETE /me` (password in body), `/destinations`, `/destinations/{slug}`, `GET, POST /trips`, `GET, PUT, DELETE /trips/{id}` (`version` required on update), `GET /trips/{id}/budget`, `POST /trips/{id}/expenses`, `DELETE /trips/{id}/expenses/{expenseId}`, `GET, POST /trips/{id}/activities`, `DELETE /trips/{id}/activities/{activityId}`.
+`/system/status`, `/csrf`, `/auth/register`, `/auth/login`, `/auth/logout`, `GET` and `DELETE /me` (password in body), `/destinations`, `/destinations/{slug}`, `GET, POST /trips`, `GET, PUT, DELETE /trips/{id}` (`version` required on update), `GET /trips/{id}/budget`, `POST /trips/{id}/expenses`, `DELETE /trips/{id}/expenses/{expenseId}`, `GET, POST /trips/{id}/activities`, `DELETE /trips/{id}/activities/{activityId}`, `POST /areas` (`{"destination": "goa"}`; returns status and regions, and starts a fetch if needed), `GET /areas/{id}/places?region&category&page` (30 per page). Both area calls are public.
 
 Itinerary: `GET /trips/{id}/itinerary`, `POST .../itinerary/generate` (pace, transport, stayType, optional stayRate, foodRate, transportRate), `POST .../itinerary/days/{n}/regenerate`, `GET .../itinerary/entries/{id}/alternatives`, `PUT .../itinerary/entries/{id}`.
 

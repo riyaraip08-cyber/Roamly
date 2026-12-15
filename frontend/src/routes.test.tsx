@@ -26,6 +26,7 @@ const goa = {
   slug: 'goa',
   name: 'Goa',
   state: 'Goa',
+  explorable: true,
   tags: ['beaches'],
   latitude: 15.4989,
   longitude: 73.8278,
@@ -408,5 +409,88 @@ describe('routes', () => {
     fireEvent.click(within(main).getByRole('button', { name: 'Sign out' }))
 
     expect(await screen.findByRole('link', { name: 'Sign in' })).toBeInTheDocument()
+  })
+
+  const area = {
+    id: 'a1',
+    name: 'Goa',
+    status: 'READY',
+    fetchedOn: '2026-12-14',
+    regions: [
+      { id: 'n', name: 'North Goa', categories: { CAFE: 1 } },
+      { id: 's', name: 'South Goa', categories: { BEACH: 1 } },
+    ],
+    attribution: '© OpenStreetMap contributors.',
+  }
+  const beach = {
+    id: 'osm:way/1',
+    name: 'Test beach',
+    category: 'BEACH',
+    region: 'South Goa',
+    latitude: 15,
+    longitude: 74,
+    openingHours: null,
+    listedFee: null,
+    free: false,
+    cuisine: null,
+    website: null,
+    sourceUrl: 'https://www.openstreetmap.org/way/1',
+    retrievedOn: '2026-12-14',
+  }
+
+  it('links a destination to its explore page', async () => {
+    renderAt(
+      '/destinations/goa',
+      guest,
+      statusWith('OFF'),
+      catalogue,
+      http.get(api('/destinations/goa'), () => HttpResponse.json({ destination: goa, bases: [] })),
+    )
+
+    expect(await screen.findByRole('link', { name: 'Explore all of Goa' })).toHaveAttribute(
+      'href',
+      '/destinations/goa/explore',
+    )
+  })
+
+  it('lists explored places with their source and filters them by region', async () => {
+    document.cookie = 'XSRF-TOKEN=token-1'
+    const asked: string[] = []
+    renderAt(
+      '/destinations/goa/explore',
+      guest,
+      statusWith('OFF'),
+      http.post(api('/areas'), () => HttpResponse.json(area)),
+      http.get(api('/areas/a1/places'), ({ request }) => {
+        asked.push(new URL(request.url).search)
+        return HttpResponse.json({ items: [beach], total: 1, more: false })
+      }),
+    )
+
+    expect(await screen.findByRole('heading', { name: 'Test beach' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'OpenStreetMap' })).toHaveAttribute(
+      'href',
+      beach.sourceUrl,
+    )
+    expect(screen.getByRole('button', { name: 'Cafés (1)' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'South Goa' }))
+    expect(screen.queryByRole('button', { name: 'Cafés (1)' })).not.toBeInTheDocument()
+    await screen.findByRole('heading', { name: 'Test beach' })
+    expect(asked.at(-1)).toContain('region=s')
+  })
+
+  it('says when the list could not be completed', async () => {
+    document.cookie = 'XSRF-TOKEN=token-1'
+    renderAt(
+      '/destinations/goa/explore',
+      guest,
+      statusWith('OFF'),
+      http.post(api('/areas'), () =>
+        HttpResponse.json({ ...area, status: 'FAILED', fetchedOn: null, regions: [] }),
+      ),
+    )
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('not complete')
+    expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument()
   })
 })

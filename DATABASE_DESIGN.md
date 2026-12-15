@@ -68,7 +68,7 @@ erDiagram
 Spring Session tables hold sessions.
 
 ### Built so far (migrations V1 to V6)
-`users`, `destinations` (keyed by slug, with source, licence, retrieval date and coordinates), `trips` (refers to a destination by slug), `expenses`, `activities` (hand-written day plans), session tables, and from V7 and V8 `places` (OpenStreetMap snapshot), `plan_settings`, and place, duration and generated columns on `activities`. These are simpler than the design above; `activities` is to be folded into the versioned itinerary tables in Phase 6.
+`users`, `destinations` (keyed by slug, with source, licence, retrieval date and coordinates), `trips` (refers to a destination by slug), `expenses`, `activities` (hand-written day plans), session tables, and from V7 and V8 `places` (OpenStreetMap snapshot), `plan_settings`, and place, duration and generated columns on `activities`. V9 adds `areas` (a destination boundary and its sub-regions, with fetch status), `area_places`, `destinations.osm_relation`, and website, Wikidata and Wikipedia references on `places`, whose destination is now optional. These are simpler than the design above; `activities` is to be folded into the versioned itinerary tables in Phase 6.
 
 ## Audit and retention
 - Audited: sign-in failures, password change, share create and revoke, role and quota changes, admin document actions, account deletion.

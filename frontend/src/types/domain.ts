@@ -11,6 +11,7 @@ const destinationSchema = z.object({
   slug: z.string(),
   name: z.string(),
   state: z.string(),
+  explorable: z.boolean(),
   tags: z.array(z.string()),
   latitude: z.number().nullable(),
   longitude: z.number().nullable(),

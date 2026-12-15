@@ -6,6 +6,7 @@ import { AuthPage } from './pages/AuthPage'
 import { BudgetPage } from './pages/BudgetPage'
 import { CreditsPage } from './pages/CreditsPage'
 import { DestinationsPage } from './pages/DestinationsPage'
+import { ExplorePage } from './pages/ExplorePage'
 import { LandingPage } from './pages/LandingPage'
 import { MapPage } from './pages/MapPage'
 import { NewTripPage } from './pages/NewTripPage'
@@ -22,6 +23,7 @@ export const routes: RouteObject[] = [
       { path: '/', element: <LandingPage /> },
       { path: '/destinations', element: <DestinationsPage /> },
       { path: '/destinations/:slug', element: <DestinationsPage /> },
+      { path: '/destinations/:slug/explore', element: <ExplorePage /> },
       { path: '/credits', element: <CreditsPage /> },
       { path: '/map', element: <MapPage /> },
       { path: '/login', element: <AuthPage mode="login" /> },

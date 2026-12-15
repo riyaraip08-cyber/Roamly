@@ -63,6 +63,11 @@ export function DestinationPanel({ slug }: { slug: string }) {
           Check opening times, permits, road and weather conditions with official sources before you
           travel.
         </p>
+        {destination.explorable && (
+          <Link to={`/destinations/${destination.slug}/explore`} className="btn-secondary w-full">
+            Explore all of {destination.name}
+          </Link>
+        )}
         <Link to={`/trips/new?destination=${destination.slug}`} className="btn-primary w-full">
           Plan a trip here
         </Link>

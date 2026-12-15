@@ -1,6 +1,6 @@
 # Discovery engine: audit and plan (Phase 1)
 
-Written 2026-12-14 against commit `991f844`. Nothing here is built yet.
+Written 2026-12-14 against commit `991f844`; "What exists" and "Findings" describe that commit. Phase 2 (coverage) is built on the `atlas-ui` branch for Goa, Meghalaya, Coorg and Wayanad. It differs from the design below in two ways: each region keeps up to 100 places per category, and one extra query collects what lies in no sub-region.
 
 ## What exists and will be reused
 | Area | Existing | Reuse |

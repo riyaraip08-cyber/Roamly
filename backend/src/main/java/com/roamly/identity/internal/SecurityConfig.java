@@ -54,9 +54,11 @@ class SecurityConfig {
                                 "/api/v1/system/status",
                                 "/api/v1/destinations",
                                 "/api/v1/destinations/*",
+                                "/api/v1/areas/*/places",
                                 "/api/v1/csrf")
                         .permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/v1/auth/register", "/api/v1/auth/login")
+                        .requestMatchers(
+                                HttpMethod.POST, "/api/v1/auth/register", "/api/v1/auth/login", "/api/v1/areas")
                         .permitAll()
                         .requestMatchers("/api/**")
                         .authenticated()
