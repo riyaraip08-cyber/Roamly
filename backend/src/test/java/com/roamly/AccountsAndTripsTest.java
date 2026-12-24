@@ -237,7 +237,8 @@ class AccountsAndTripsTest {
         mvc.perform(delete(path + "/expenses/" + id).cookie(other).with(csrf())).andExpect(status().isNotFound());
         mvc.perform(json(put(path + "/expenses/" + id), expense("FOOD", "99")).cookie(other))
                 .andExpect(status().isNotFound());
-        mvc.perform(json(put(othersTrip + "/expenses/" + id), expense("FOOD", "99")).cookie(other))
+        mvc.perform(json(put(othersTrip + "/expenses/" + id), expense("FOOD", "99"))
+                        .cookie(other))
                 .andExpect(status().isNotFound());
         // Nor through a trip of their own.
         mvc.perform(delete(othersTrip + "/expenses/" + id).cookie(other).with(csrf()))
