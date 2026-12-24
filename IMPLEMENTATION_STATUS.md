@@ -50,7 +50,7 @@ Redis is not part of the approved architecture (ADR 012).
 ### Not built
 - AI chat, AI-written itineraries, retrieval and agents (need a Claude API key and approval of spend)
 - Road routes, attractions, weather, flights and stays (need provider keys)
-- Editing a plan or expense in place; admin; export and sharing
+- Editing a plan in place; admin; export and sharing
 - From Phase 3: audit log, general API rate limit, email verification, password reset, profile preferences
 - Dawki has no description or map pin: no Wikivoyage article was found
 

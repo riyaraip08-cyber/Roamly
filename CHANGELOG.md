@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+### Expense editing
+- A recorded expense can be edited in place on the budget page.
 ### 2026-12-14, deployment preparation
 - `render.yaml` and deployment steps for Render with a Neon database. Nothing is deployed yet.
 - The server port can be set with `PORT`.
