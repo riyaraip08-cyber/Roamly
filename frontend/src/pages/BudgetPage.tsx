@@ -114,7 +114,7 @@ function TripBudget({ trip }: { trip: Trip }) {
         {tiles.map((tile) => (
           <div key={tile.label} className={panel}>
             <dt className="text-sm text-slate-400">{tile.label}</dt>
-            <dd className="mt-1 text-2xl font-semibold">{tile.value}</dd>
+            <dd className="mt-1 text-xl font-semibold break-words sm:text-2xl">{tile.value}</dd>
           </div>
         ))}
       </dl>
