@@ -197,6 +197,20 @@ class AccountsAndTripsTest {
                 .getResponse()
                 .getContentAsString();
         String id = JsonPath.read(body, "$.expenses[0].id");
+        String one = path + "/expenses/" + id;
+        String before = mvc.perform(get(path + "/budget").cookie(session))
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+        String category = JsonPath.read(before, "$.expenses[0].category");
+        String amount = JsonPath.read(before, "$.expenses[0].amount");
+        mvc.perform(json(put(one), expense(category, "300")).cookie(session))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.expenses", hasSize(2)))
+                .andExpect(jsonPath("$.expenses[?(@.id=='" + id + "')].amount").value("300.00"));
+        mvc.perform(json(put(one), expense(category, "-5")).cookie(session)).andExpect(status().isBadRequest());
+        mvc.perform(json(put(one), expense(category, amount)).cookie(session))
+                .andExpect(jsonPath("$.spent").value("2150.50"));
         mvc.perform(delete(path + "/expenses/" + id).cookie(session).with(csrf()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.expenses", hasSize(1)));
@@ -221,6 +235,11 @@ class AccountsAndTripsTest {
         mvc.perform(json(post(path + "/expenses"), expense("FOOD", "10")).cookie(other))
                 .andExpect(status().isNotFound());
         mvc.perform(delete(path + "/expenses/" + id).cookie(other).with(csrf())).andExpect(status().isNotFound());
+        mvc.perform(json(put(path + "/expenses/" + id), expense("FOOD", "99")).cookie(other))
+                .andExpect(status().isNotFound());
+        mvc.perform(json(put(othersTrip + "/expenses/" + id), expense("FOOD", "99"))
+                        .cookie(other))
+                .andExpect(status().isNotFound());
         // Nor through a trip of their own.
         mvc.perform(delete(othersTrip + "/expenses/" + id).cookie(other).with(csrf()))
                 .andExpect(status().isNotFound());

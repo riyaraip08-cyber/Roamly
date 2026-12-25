@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -51,11 +52,18 @@ class ExpenseController {
         }
         var expense = new Expense();
         expense.tripId = trip.id;
-        expense.category = body.category();
-        expense.label = body.label().strip();
-        expense.amount = body.amount();
-        expense.spentOn = body.spentOn();
-        expenses.saveAndFlush(expense);
+        save(expense, body);
+        return summarise(trip);
+    }
+
+    @PutMapping("/expenses/{expenseId}")
+    BudgetSummary update(
+            @AuthenticationPrincipal RoamlyUser user,
+            @PathVariable UUID tripId,
+            @PathVariable UUID expenseId,
+            @Valid @RequestBody NewExpense body) {
+        Trip trip = owned(user, tripId);
+        save(found(tripId, expenseId), body);
         return summarise(trip);
     }
 
@@ -63,10 +71,21 @@ class ExpenseController {
     BudgetSummary remove(
             @AuthenticationPrincipal RoamlyUser user, @PathVariable UUID tripId, @PathVariable UUID expenseId) {
         Trip trip = owned(user, tripId);
-        Expense expense = expenses.findByIdAndTripId(expenseId, tripId)
-                .orElseThrow(() -> Problems.of(HttpStatus.NOT_FOUND, "Expense not found."));
-        expenses.delete(expense);
+        expenses.delete(found(tripId, expenseId));
         return summarise(trip);
+    }
+
+    private Expense found(UUID tripId, UUID expenseId) {
+        return expenses.findByIdAndTripId(expenseId, tripId)
+                .orElseThrow(() -> Problems.of(HttpStatus.NOT_FOUND, "Expense not found."));
+    }
+
+    private void save(Expense expense, NewExpense body) {
+        expense.category = body.category();
+        expense.label = body.label().strip();
+        expense.amount = body.amount();
+        expense.spentOn = body.spentOn();
+        expenses.saveAndFlush(expense);
     }
 
     private Trip owned(RoamlyUser user, UUID tripId) {

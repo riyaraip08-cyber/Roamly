@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import type { FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { DonutChart } from '../components/DonutChart'
 import { ErrorNotice, Loading } from '../components/Feedback'
@@ -12,6 +12,9 @@ import { today, tripDays } from '../utils/tripDays'
 const panel = 'rounded-2xl border border-white/10 bg-[#0f2238] p-4'
 const input =
   'mt-1 block w-full rounded-lg border border-white/15 bg-[#0b1a2e] px-3 py-2 text-sm text-white scheme-dark focus:ring-2 focus:ring-teal-500 focus:outline-none'
+
+const rowButton =
+  'cursor-pointer rounded px-2 py-1 text-xs text-slate-400 hover:bg-white/10 hover:text-white'
 
 export function BudgetPage() {
   const { id } = useParams()
@@ -75,6 +78,17 @@ function TripBudget({ trip }: { trip: Trip }) {
       ),
     onSuccess: (data, form) => {
       form.reset()
+      store(data)
+    },
+  })
+  const [editingId, setEditingId] = useState<string | null>(null)
+  const update = useMutation({
+    mutationFn: async ({ id, form }: { id: string; form: HTMLFormElement }) =>
+      budgetSchema.parse(
+        await send('PUT', `${path}/expenses/${id}`, Object.fromEntries(new FormData(form))),
+      ),
+    onSuccess: (data) => {
+      setEditingId(null)
       store(data)
     },
   })
@@ -142,35 +156,7 @@ function TripBudget({ trip }: { trip: Trip }) {
         <section className={panel}>
           <h2 className="font-semibold">Add expense</h2>
           <form onSubmit={onSubmit} className="mt-2 grid grid-cols-2 gap-2 text-xs text-slate-400">
-            <label className="col-span-2">
-              What was it?
-              <input name="label" className={input} required maxLength={80} />
-            </label>
-            <label>
-              Amount (₹)
-              <input
-                name="amount"
-                type="number"
-                className={input}
-                required
-                min="0.01"
-                step="0.01"
-              />
-            </label>
-            <label>
-              Category
-              <select name="category" className={input}>
-                {categories.map((category) => (
-                  <option key={category} value={category}>
-                    {categoryStyle[category].label}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="col-span-2">
-              Date
-              <input name="spentOn" type="date" className={input} required defaultValue={today()} />
-            </label>
+            <ExpenseFields />
             {add.isError && (
               <div className="col-span-2">
                 <ErrorNotice error={add.error} />
@@ -190,28 +176,114 @@ function TripBudget({ trip }: { trip: Trip }) {
           <p className="mt-2 text-sm text-slate-400">No expenses recorded.</p>
         )}
         <ul className="divide-y divide-white/10">
-          {data.expenses.map((expense) => (
-            <li key={expense.id} className="flex items-center gap-3 py-2.5">
-              <div className="min-w-0 flex-1">
-                <p className="truncate">{expense.label}</p>
-                <p className="text-xs text-slate-400">
-                  {categoryStyle[expense.category].label} · {formatDate(expense.spentOn)}
-                </p>
-              </div>
-              <span className="font-medium">{money(expense.amount)}</span>
-              <button
-                type="button"
-                className="cursor-pointer rounded px-2 py-1 text-xs text-slate-400 hover:bg-white/10 hover:text-white"
-                aria-label={`Remove ${expense.label}`}
-                onClick={() => remove.mutate(expense.id)}
-                disabled={remove.isPending}
-              >
-                Remove
-              </button>
-            </li>
-          ))}
+          {data.expenses.map((expense) =>
+            expense.id === editingId ? (
+              <li key={expense.id} className="py-2.5">
+                <form
+                  aria-label={`Edit ${expense.label}`}
+                  onSubmit={(event) => {
+                    event.preventDefault()
+                    update.mutate({ id: expense.id, form: event.currentTarget })
+                  }}
+                  className="grid grid-cols-2 gap-2 text-xs text-slate-400"
+                >
+                  <ExpenseFields expense={expense} />
+                  {update.isError && (
+                    <div className="col-span-2">
+                      <ErrorNotice error={update.error} />
+                    </div>
+                  )}
+                  <button type="submit" className="btn-primary" disabled={update.isPending}>
+                    Save changes
+                  </button>
+                  <button type="button" className={rowButton} onClick={() => setEditingId(null)}>
+                    Cancel
+                  </button>
+                </form>
+              </li>
+            ) : (
+              <li key={expense.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2.5">
+                <div className="w-full min-w-0 sm:w-auto sm:flex-1">
+                  <p className="break-words">{expense.label}</p>
+                  <p className="text-xs text-slate-400">
+                    {categoryStyle[expense.category].label} · {formatDate(expense.spentOn)}
+                  </p>
+                </div>
+                <span className="mr-auto font-medium sm:mr-0">{money(expense.amount)}</span>
+                <button
+                  type="button"
+                  className={rowButton}
+                  aria-label={`Edit ${expense.label}`}
+                  onClick={() => {
+                    update.reset()
+                    setEditingId(expense.id)
+                  }}
+                >
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  className={rowButton}
+                  aria-label={`Remove ${expense.label}`}
+                  onClick={() => remove.mutate(expense.id)}
+                  disabled={remove.isPending}
+                >
+                  Remove
+                </button>
+              </li>
+            ),
+          )}
         </ul>
       </section>
+    </>
+  )
+}
+
+function ExpenseFields({ expense }: { expense?: Budget['expenses'][number] }) {
+  return (
+    <>
+      <label className="col-span-2">
+        What was it?
+        <input
+          name="label"
+          className={input}
+          required
+          maxLength={80}
+          defaultValue={expense?.label}
+        />
+      </label>
+      <label>
+        Amount (₹)
+        <input
+          name="amount"
+          type="number"
+          className={input}
+          required
+          min="0.01"
+          step="0.01"
+          defaultValue={expense?.amount}
+        />
+      </label>
+      <label>
+        Category
+        <select name="category" className={input} defaultValue={expense?.category}>
+          {categories.map((category) => (
+            <option key={category} value={category}>
+              {categoryStyle[category].label}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="col-span-2">
+        Date
+        <input
+          name="spentOn"
+          type="date"
+          className={input}
+          required
+          defaultValue={expense?.spentOn ?? today()}
+        />
+      </label>
     </>
   )
 }

@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
 import { setupServer } from 'msw/node'
 import { createMemoryRouter } from 'react-router'
@@ -210,6 +210,7 @@ describe('routes', () => {
       expenses: [],
     }
     let sent: unknown = null
+    let edited: unknown = null
     renderAt(
       '/budget',
       signedIn,
@@ -237,6 +238,24 @@ describe('routes', () => {
           { status: 201 },
         )
       }),
+      http.put(api('/trips/1/expenses/e1'), async ({ request }) => {
+        edited = await request.json()
+        return HttpResponse.json({
+          ...empty,
+          spent: '400.00',
+          remaining: '600.00',
+          categories: [{ category: 'TRAVEL', amount: '400.00' }],
+          expenses: [
+            {
+              id: 'e1',
+              category: 'TRAVEL',
+              label: 'Bus',
+              amount: '400.00',
+              spentOn: '2026-12-14',
+            },
+          ],
+        })
+      }),
     )
 
     fireEvent.change(await screen.findByLabelText('What was it?'), { target: { value: 'Bus' } })
@@ -246,6 +265,14 @@ describe('routes', () => {
     expect(await screen.findByText('25%')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Remove Bus' })).toBeInTheDocument()
     expect(sent).toMatchObject({ label: 'Bus', amount: '250', category: 'TRAVEL' })
+
+    fireEvent.click(screen.getByRole('button', { name: 'Edit Bus' }))
+    const form = within(screen.getByRole('form', { name: 'Edit Bus' }))
+    fireEvent.change(form.getByLabelText('Amount (₹)'), { target: { value: '400' } })
+    fireEvent.click(form.getByRole('button', { name: 'Save changes' }))
+
+    expect(await screen.findByText('40%')).toBeInTheDocument()
+    expect(edited).toMatchObject({ label: 'Bus', amount: '400', category: 'TRAVEL' })
   })
 
   const hills = {
