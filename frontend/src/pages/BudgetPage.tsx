@@ -202,14 +202,14 @@ function TripBudget({ trip }: { trip: Trip }) {
                 </form>
               </li>
             ) : (
-              <li key={expense.id} className="flex items-center gap-3 py-2.5">
-                <div className="min-w-0 flex-1">
-                  <p className="truncate">{expense.label}</p>
+              <li key={expense.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2.5">
+                <div className="w-full min-w-0 sm:w-auto sm:flex-1">
+                  <p className="break-words">{expense.label}</p>
                   <p className="text-xs text-slate-400">
                     {categoryStyle[expense.category].label} · {formatDate(expense.spentOn)}
                   </p>
                 </div>
-                <span className="font-medium">{money(expense.amount)}</span>
+                <span className="mr-auto font-medium sm:mr-0">{money(expense.amount)}</span>
                 <button
                   type="button"
                   className={rowButton}
