@@ -11,6 +11,29 @@ An agentic AI travel planner (non-commercial portfolio project). **Early stage:*
 
 None of this needs an API key. The map loads tiles from OpenFreeMap, so it needs a network connection.
 
+## Tour
+Screenshots use a made-up traveller, trip and expenses. The destination text, photos and day plan come from the data and planner in this repository.
+
+**1. Start** — what the app does, and places to begin.
+
+![Home page with a photo of Meghalaya, two buttons and the three steps](docs/screenshots/home.jpg)
+
+**2. Explore** — search and filter destinations. Each description names its source and licence.
+
+![Destination list beside the Meghalaya details panel](docs/screenshots/destinations.jpg)
+
+**3. Plan the days** — choose pace, transport and your own daily rates. Each stop can be edited, replaced or removed, and costs the app does not know are counted as unknown.
+
+![Four-day Meghalaya plan with the settings form, known cost and the first two days](docs/screenshots/itinerary.jpg)
+
+**4. Track spending** — record expenses and see what is left of the budget.
+
+![Budget page with totals, a chart by category and recent expenses](docs/screenshots/budget.jpg)
+
+The map page is not shown: its tiles load from the network.
+
+Photos in the screenshots are from Wikimedia Commons, resized; authors and licences are listed in [photoCredits.ts](frontend/src/utils/photoCredits.ts). Place data © OpenStreetMap contributors (ODbL).
+
 ## Requirements
 - Java 21
 - Node 24.15 or later
